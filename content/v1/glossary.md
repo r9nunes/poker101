@@ -20,11 +20,11 @@ Os termos em inglês aparecem porque são comuns em materiais e mesas de pôquer
 | Pot | Pote | Fichas que estão em disputa na mão. |
 | Preflop | Pré-flop | Etapa depois de receber as cartas privadas e antes de abrir o flop. |
 | River | River | Quinta e última carta comunitária. |
-| Royal flush | Sequência real (royal flush) | A-K-Q-J-10 do mesmo naipe; no Poker101, é agrupada como o straight flush mais alto. |
-| Showdown | Showdown (revelação das mãos) | Momento em que as pessoas que restaram mostram/consideram suas cartas e se compara a melhor mão. |
+| Royal flush | Sequência real (royal flush) | A-K-Q-J-10 do mesmo naipe; no Poker101, é agrupada como a sequência do mesmo naipe mais alta. |
+| Showdown | Revelação das mãos (showdown) | Momento em que as pessoas que restaram revelam as cartas e se compara a melhor mão. |
 | Straight | Sequência | Cinco cartas de valores consecutivos, de naipes quaisquer. |
 | Straight flush | Sequência do mesmo naipe (straight flush) | Cinco cartas consecutivas do mesmo naipe. |
-| Texas Hold’em / Hold’em | Texas Hold’em | Modalidade de pôquer em que cada pessoa recebe duas cartas privadas e compartilha até cinco cartas comunitárias. |
+| Texas Hold’em / Hold’em | Texas Hold’em | “Texas” associa a modalidade ao estado; “Hold’em” remete às cartas privadas que cada pessoa mantém durante a mão. Uma resolução legislativa do Texas reconhece Robstown como origem tradicionalmente atribuída ao jogo. |
 | Three of a kind | Trinca | Três cartas do mesmo valor. |
 | Turn | Turn | Quarta carta comunitária. |
 | Two pair | Dois pares | Dois pares de valores diferentes. |
@@ -33,6 +33,7 @@ Os termos em inglês aparecem porque são comuns em materiais e mesas de pôquer
 
 ## Referências
 
+- [Assembleia Legislativa do Texas — Resolução HCR 109 (origem tradicionalmente atribuída a Robstown)](https://capitol.texas.gov/tlodocs/80R/billtext/html/HC00109F.htm)
 - [World Poker Federation — Como jogar Texas Hold’em](https://worldpokerfederation.org/poker/how-to-play-poker/variants-and-rules/how-to-play-texas-holdem/)
 - [World Poker Federation — Hierarquia das mãos](https://worldpokerfederation.org/poker/how-to-play-poker/poker-hand-rankings/)
 - [PokerStars Learn — Regras de Texas Hold’em](https://www.pokerstars.com/poker/learn/lesson/texas-holdem-rules/)

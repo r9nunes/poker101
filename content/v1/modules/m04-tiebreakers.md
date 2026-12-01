@@ -1,6 +1,6 @@
 # M04 — Desempates e kickers
 
-Quando duas mãos têm a mesma categoria, compare primeiro a parte principal da combinação. Se ela empatar, compare as cartas restantes na ordem indicada. Essas cartas restantes são chamadas *kickers*.
+Quando duas mãos têm a mesma categoria, compare primeiro a parte principal da combinação. Se ela empatar, compare as cartas de desempate (*kickers*) na ordem indicada.
 
 | Categoria | Como desempatar |
 |---|---|
@@ -28,12 +28,14 @@ Os pares de reis empatam. O primeiro kicker de A (ás) é maior que o primeiro k
 - **Wheel:** A-2-3-4-5 é a sequência mais baixa; sua carta alta é o 5.
 - Q-K-A-2-3 não é sequência: não se pode continuar do ás de volta ao 2.
 
+Neste material, Broadway e wheel são os nomes especiais usados para as duas sequências extremas. As demais podem ser identificadas pela carta mais alta, como “sequência até o 9”.
+
 ## Exemplo: naipe não desempata
 
-Imagine uma mesa com 2♣ 5♦ 8♥ 9♠ J♣. Uma pessoa tem A♣ K♦ e outra A♥ K♠. Nenhuma forma par, sequência ou flush. As duas melhores mãos são A-K-J-9-8: mesmas cartas em valor, então há empate. Copas, espadas, ouros e paus não dão vantagem.
+Imagine uma mesa com 2♣ 5♦ 8♥ 9♠ J♣. Uma pessoa tem A♣ K♦ e outra A♥ K♠. Nenhuma forma par, sequência ou flush. As duas melhores mãos são A-K-J-9-8: ambas têm ás e rei, e usam o mesmo valete, 9 e 8 comunitários. Os cinco valores relevantes são iguais, então há empate. Copas, espadas, ouros e paus não dão vantagem.
 
 ## Confira
 
-**Q:** Duas pessoas têm o mesmo par, mas uma tem um ás e a outra uma dama como maior kicker. Quem vence?
+**Pergunta:** Duas pessoas têm o mesmo par, mas uma tem um ás e a outra uma dama como maior kicker. Quem vence?
 
-**A:** A pessoa com o ás, porque kickers são comparados do maior para o menor depois do par.
+**Resposta:** A pessoa com o ás, porque kickers são comparados do maior para o menor depois do par.

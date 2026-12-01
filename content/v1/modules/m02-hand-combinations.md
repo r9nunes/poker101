@@ -30,6 +30,6 @@ Uma **sequência real (royal flush)** é A-K-Q-J-10 do mesmo naipe. Alguns quadr
 
 ## Confira
 
-**Q:** 9♣ 8♣ 7♣ 6♣ 5♣ é flush ou straight flush?
+**Pergunta:** 9♣ 8♣ 7♣ 6♣ 5♣ é flush ou sequência do mesmo naipe?
 
-**A:** É uma sequência do mesmo naipe (straight flush): tem cinco valores consecutivos e todos são do mesmo naipe. Quando uma mão atende a mais de uma descrição, fica com a categoria mais forte.
+**Resposta:** É uma sequência do mesmo naipe (*straight flush*): tem cinco valores consecutivos e todos são do mesmo naipe. Quando uma mão atende a mais de uma descrição, fica com a categoria mais forte.

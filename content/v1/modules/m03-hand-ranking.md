@@ -6,6 +6,8 @@ As categorias têm esta ordem, da mais fraca para a mais forte:
 
 O símbolo `<` quer dizer “é mais fraca que”. Compare primeiro a categoria. Qualquer flush vence qualquer sequência; qualquer trinca e par (full house) vence qualquer flush. O valor das cartas só desempata quando as categorias são iguais.
 
+Essa hierarquia também acompanha a frequência das combinações: entre mãos de cinco cartas, as categorias mais fortes são menos comuns. Aqui basta entender essa relação; não é necessário calcular probabilidades.
+
 ## Exemplo: categoria primeiro
 
 - Pessoa A: par de reis (K-K) e três outras cartas.
@@ -21,6 +23,6 @@ Naipe não é uma categoria e não decide empate. Duas mãos com os mesmos valor
 
 ## Confira
 
-**Q:** Uma sequência sempre vence um flush porque tem cartas em ordem?
+**Pergunta:** Uma sequência sempre vence um flush porque tem cartas em ordem?
 
-**A:** Não. Flush está acima de sequência na hierarquia, então o flush vence.
+**Resposta:** Não. Flush está acima de sequência na hierarquia, então o flush vence.

@@ -48,6 +48,18 @@ export function renderMarkdown(markdown) {
       continue;
     }
     if (/^(---+|\*\*\*+)$/.test(trimmed)) { flushBlocks(); html.push("<hr>"); continue; }
+    const question = /^\*\*Pergunta:\*\*\s*(.+)$/.exec(trimmed);
+    if (question) {
+      flushBlocks();
+      let answerIndex = index + 1;
+      while (answerIndex < lines.length && !lines[answerIndex].trim()) answerIndex += 1;
+      const answer = /^\*\*Resposta:\*\*\s*(.+)$/.exec(lines[answerIndex]?.trim() ?? "");
+      if (answer) {
+        html.push(`<details class="check-question"><summary><strong>Pergunta:</strong> ${inline(question[1])}</summary><p><strong>Resposta:</strong> ${inline(answer[1])}</p></details>`);
+        index = answerIndex;
+        continue;
+      }
+    }
     const quote = /^>\s?(.*)$/.exec(trimmed);
     if (quote) { flushParagraph(); flushList(); html.push(`<blockquote><p>${inline(quote[1])}</p></blockquote>`); continue; }
     const unordered = /^[-*+]\s+(.+)$/.exec(trimmed);

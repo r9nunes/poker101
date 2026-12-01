@@ -34,7 +34,7 @@
           <aside class="path-panel" aria-label="Módulos de aprendizagem">
             <ol id="path-list" class="path-list"></ol>
           </aside>
-          <article id="module-panel" class="content-panel" aria-live="polite">
+          <article id="module-panel" class="content-panel" aria-live="polite" tabindex="-1">
             <p class="loading-message">Carregando conteúdo…</p>
           </article>
         </div>
@@ -76,6 +76,7 @@
             <span id="exercise-count" class="muted"></span>
           </div>
           <h2 id="exercise-prompt"></h2>
+          <div id="exercise-scenario" class="exercise-scenario" hidden></div>
           <form id="answer-form">
             <div id="answer-options" class="answer-options"></div>
             <div class="button-row">

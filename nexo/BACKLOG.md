@@ -12,6 +12,18 @@ Os tickets abaixo derivam de requisitos V1 já registrados em `nexo/REQUIREMENTS
 | 7 | [T-007](tickets/T-007.md) | Percurso recomendado com início livre | Concluído I-07 | T-002 |
 | 8 | [T-008](tickets/T-008.md) | Execução local offline e interface responsiva | Concluído I-08 | — |
 
+## Prioridade aprovada para I-09
+
+O Product Owner definiu que todos os quatro tickets derivados do feedback entram em I-09; a sequência abaixo foi organizada por defeito confirmado, clareza didática e melhorias de interface, sem dependências técnicas entre eles.
+
+| Prioridade | Ticket | Resumo | Situação | Dependências |
+|---|---|---|---|---|
+| 9 | [T-009](tickets/T-009.md) | Exibir cartas no exercício “Comparar mãos” | Concluído I-09 | — |
+| 10 | [T-010](tickets/T-010.md) | Completar explicações e exemplos didáticos V1 | Concluído I-09 | — |
+| 11 | [T-011](tickets/T-011.md) | Melhorar navegação, conferência e acesso à prática | Concluído I-09 | — |
+| 12 | [T-012](tickets/T-012.md) | Simplificar ordenação e reduzir rolagem no treino | Concluído I-09 | — |
+| a priorizar | [T-013](tickets/T-013.md) | Corrigir links internos de conteúdo que retornam 404 | A priorizar | — |
+
 ## Nota de priorização
 
-A ordem sequencial foi definida pelo Product Owner. As iterações I-01 a I-08 incluíram somente o ticket de prioridade correspondente e foram encerradas. Tickets concluídos são mantidos em seus arquivos individuais e no registro de iterações.
+A ordem sequencial inicial foi definida pelo Product Owner. As iterações I-01 a I-08 incluíram somente o ticket de prioridade correspondente e foram encerradas. Para I-09, o Product Owner autorizou os quatro tickets novos e a sequência 9–12 acima.

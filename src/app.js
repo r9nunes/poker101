@@ -7,6 +7,7 @@ import {
   nextExercise,
 } from "./learning/index.js";
 import { renderMarkdown } from "./markdown-renderer.js";
+import { comparisonScenarioGroups } from "./ui/comparison-scenario.js";
 
 const CATEGORY_LABELS = {
   "high-card": "Carta alta", "one-pair": "Um par", "two-pair": "Dois pares",
@@ -22,6 +23,7 @@ const TOPIC_LABELS = {
 };
 const DIFFICULTY_LABELS = { beginner: "Iniciante", intermediate: "Intermediário", advanced: "Avançado" };
 const SUIT_LABELS = { clubs: "paus", diamonds: "ouros", hearts: "copas", spades: "espadas" };
+const SUIT_SYMBOLS = { clubs: "♣", diamonds: "♦", hearts: "♥", spades: "♠" };
 const RANK_LABELS = { 11: "valete", 12: "dama", 13: "rei", 14: "ás" };
 
 const elements = {
@@ -29,6 +31,7 @@ const elements = {
   viewButtons: [...document.querySelectorAll("[data-view-button]")],
   pathList: document.querySelector("#path-list"),
   modulePanel: document.querySelector("#module-panel"),
+  trainHeading: document.querySelector("#train-view .page-heading"),
   configForm: document.querySelector("#session-config"),
   topicOptions: document.querySelector("#topic-options"),
   difficulty: document.querySelector("#difficulty-select"),
@@ -40,6 +43,7 @@ const elements = {
   exerciseTopic: document.querySelector("#exercise-topic"),
   exerciseCount: document.querySelector("#exercise-count"),
   prompt: document.querySelector("#exercise-prompt"),
+  scenario: document.querySelector("#exercise-scenario"),
   answerForm: document.querySelector("#answer-form"),
   answerOptions: document.querySelector("#answer-options"),
   submitAnswer: document.querySelector("#submit-answer"),
@@ -105,9 +109,32 @@ async function openModule(moduleId) {
     const markdown = (await Promise.all(responses.map((response) => response.text()))).join("\n\n");
     elements.modulePanel.innerHTML = renderMarkdown(markdown);
     elements.modulePanel.scrollTop = 0;
+    addModulePracticeLink(module.practiceTopic);
+    elements.modulePanel.scrollIntoView({ behavior: "smooth", block: "start" });
   } catch (error) {
     elements.modulePanel.replaceChildren(makeTextElement("p", `${error.message} Confira se o Poker101 está sendo servido por um servidor local ou hospedagem estática.`, "message"));
   }
+}
+
+function addModulePracticeLink(topic) {
+  if (!topic) return;
+  const action = document.createElement("p");
+  action.className = "module-practice-action";
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "button button-primary";
+  button.textContent = `Praticar: ${TOPIC_LABELS[topic] ?? topic}`;
+  button.addEventListener("click", () => openPractice(topic));
+  action.append(button);
+  elements.modulePanel.append(action);
+}
+
+function openPractice(topic) {
+  for (const input of elements.topicOptions.querySelectorAll("input[name='topics']")) {
+    input.checked = input.value === topic;
+  }
+  showView("train");
+  elements.configForm.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
 function renderSessionOptions() {
@@ -149,6 +176,8 @@ function startSession(event) {
   if (mode === "fixed") options.count = Number(elements.count.value);
   try {
     currentSession = createPracticeSession(options);
+    elements.configForm.hidden = true;
+    elements.trainHeading.hidden = true;
     elements.exercisePanel.hidden = false;
     showNextExercise();
   } catch (error) {
@@ -162,6 +191,8 @@ function showNextExercise() {
     currentSession = null;
     currentExercise = null;
     elements.exercisePanel.hidden = true;
+    elements.configForm.hidden = false;
+    elements.trainHeading.hidden = false;
     elements.sessionMessage.textContent = "Sessão concluída. Você pode configurar outra sessão quando quiser.";
     elements.configForm.scrollIntoView({ behavior: "smooth", block: "start" });
     return;
@@ -169,6 +200,7 @@ function showNextExercise() {
   currentExercise = result.exercise;
   answered = false;
   elements.prompt.textContent = currentExercise.prompt;
+  renderExerciseScenario(currentExercise);
   elements.exerciseTopic.textContent = TOPIC_LABELS[currentExercise.topic] ?? currentExercise.topic;
   elements.exerciseCount.textContent = currentSession.mode === "fixed"
     ? `Exercício ${currentSession.generatedCount} de ${currentSession.count}`
@@ -182,6 +214,30 @@ function showNextExercise() {
   renderAnswerOptions(currentExercise);
   elements.exercisePanel.hidden = false;
   elements.prompt.focus({ preventScroll: true });
+  elements.exercisePanel.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+function renderExerciseScenario(exercise) {
+  elements.scenario.replaceChildren();
+  elements.scenario.hidden = true;
+  if (exercise.type !== "compare-hands") return;
+
+  for (const groupData of comparisonScenarioGroups(exercise.scenario)) {
+    const group = document.createElement("section");
+    group.className = "comparison-group";
+    const heading = makeTextElement("h3", groupData.label);
+    const cards = document.createElement("div");
+    cards.className = "comparison-cards";
+    for (const card of groupData.cards) {
+      const face = makeTextElement("span", `${rankSymbol(card.rank)}${SUIT_SYMBOLS[card.suit]}`);
+      face.className = `playing-card${card.suit === "hearts" || card.suit === "diamonds" ? " playing-card--red" : ""}`;
+      face.setAttribute("aria-label", formatCard(card));
+      cards.append(face);
+    }
+    group.append(heading, cards);
+    elements.scenario.append(group);
+  }
+  elements.scenario.hidden = false;
 }
 
 function renderAnswerOptions(exercise) {
@@ -195,27 +251,74 @@ function renderAnswerOptions(exercise) {
     elements.answerOptions.append(group);
   } else if (exercise.type === "order-categories") {
     const group = makeFieldset("Ordene da mais fraca para a mais forte");
-    exercise.scenario.categories.forEach((category, index) => {
-      const label = document.createElement("label");
-      label.className = "answer-option";
-      const text = document.createElement("span");
-      text.textContent = `Posição ${index + 1}`;
-      const select = document.createElement("select");
-      select.name = "ordered-category";
-      select.setAttribute("aria-label", `Categoria na posição ${index + 1}`);
-      const empty = document.createElement("option");
-      empty.value = "";
-      empty.textContent = "Selecione uma categoria";
-      select.append(empty);
-      for (const choice of exercise.scenario.categories) {
-        const option = document.createElement("option");
-        option.value = choice;
-        option.textContent = CATEGORY_LABELS[choice] ?? choice;
-        select.append(option);
+    const list = document.createElement("ol");
+    list.className = "sortable-categories";
+    list.setAttribute("aria-label", "Categorias em ordem da mais fraca para a mais forte");
+    const status = makeTextElement("p", "Arraste uma categoria ou use os botões para movê-la.", "visually-hidden");
+    status.setAttribute("aria-live", "polite");
+    const updateControls = () => {
+      [...list.children].forEach((item, index) => {
+        item.querySelector(".sort-position").textContent = `Posição ${index + 1}`;
+        item.querySelector(".move-up").disabled = index === 0;
+        item.querySelector(".move-down").disabled = index === list.children.length - 1;
+      });
+    };
+    for (const category of exercise.scenario.categories) {
+      const item = document.createElement("li");
+      item.className = "sortable-category";
+      item.dataset.category = category;
+      item.draggable = true;
+      const label = document.createElement("span");
+      label.className = "sortable-category-label";
+      const position = makeTextElement("small", "", "sort-position");
+      const name = makeTextElement("strong", CATEGORY_LABELS[category] ?? category);
+      label.append(position, name);
+      const controls = document.createElement("span");
+      controls.className = "sort-controls";
+      const moveUp = makeTextElement("button", "↑", "move-up button button-quiet");
+      moveUp.type = "button";
+      moveUp.setAttribute("aria-label", `Mover ${CATEGORY_LABELS[category] ?? category} para cima`);
+      moveUp.addEventListener("click", () => {
+        if (item.previousElementSibling) list.insertBefore(item, item.previousElementSibling);
+        updateControls();
+        status.textContent = `${CATEGORY_LABELS[category] ?? category} movida para a posição ${[...list.children].indexOf(item) + 1}.`;
+      });
+      const moveDown = makeTextElement("button", "↓", "move-down button button-quiet");
+      moveDown.type = "button";
+      moveDown.setAttribute("aria-label", `Mover ${CATEGORY_LABELS[category] ?? category} para baixo`);
+      moveDown.addEventListener("click", () => {
+        if (item.nextElementSibling) list.insertBefore(item.nextElementSibling, item);
+        updateControls();
+        status.textContent = `${CATEGORY_LABELS[category] ?? category} movida para a posição ${[...list.children].indexOf(item) + 1}.`;
+      });
+      controls.append(moveUp, moveDown);
+      item.append(label, controls);
+      list.append(item);
+    }
+    let draggedItem = null;
+    list.addEventListener("dragstart", (event) => {
+      draggedItem = event.target.closest(".sortable-category");
+      if (draggedItem) {
+        event.dataTransfer.effectAllowed = "move";
+        event.dataTransfer.setData("text/plain", draggedItem.dataset.category);
+        draggedItem.classList.add("is-dragging");
       }
-      label.append(text, select);
-      group.append(label);
     });
+    list.addEventListener("dragover", (event) => {
+      event.preventDefault();
+      const target = event.target.closest(".sortable-category");
+      if (!draggedItem || !target || target === draggedItem) return;
+      const afterTarget = event.clientY > target.getBoundingClientRect().top + target.offsetHeight / 2;
+      list.insertBefore(draggedItem, afterTarget ? target.nextElementSibling : target);
+    });
+    list.addEventListener("dragend", () => {
+      draggedItem?.classList.remove("is-dragging");
+      if (draggedItem) status.textContent = "Ordem atualizada.";
+      draggedItem = null;
+      updateControls();
+    });
+    group.append(list, status);
+    updateControls();
     elements.answerOptions.append(group);
   } else if (exercise.type === "compare-hands") {
     const group = makeFieldset("Quem vence?");
@@ -286,7 +389,7 @@ function readResponse(exercise) {
     return { category: elements.answerOptions.querySelector("input[name='answer-category']:checked")?.value };
   }
   if (exercise.type === "order-categories") {
-    return { orderedCategories: [...elements.answerOptions.querySelectorAll("select[name='ordered-category']")].map((select) => select.value) };
+    return { orderedCategories: [...elements.answerOptions.querySelectorAll(".sortable-category")].map((item) => item.dataset.category) };
   }
   if (exercise.type === "compare-hands") {
     return { outcome: elements.answerOptions.querySelector("input[name='answer-outcome']:checked")?.value };
@@ -308,6 +411,10 @@ function formatCorrectAnswer(answer) {
 function formatCard({ rank, suit }) {
   const rankLabel = RANK_LABELS[rank] ?? String(rank);
   return `${capitalize(rankLabel)} de ${SUIT_LABELS[suit] ?? suit}`;
+}
+
+function rankSymbol(rank) {
+  return ({ 11: "J", 12: "Q", 13: "K", 14: "A" })[rank] ?? String(rank);
 }
 
 function renderProgress() {
@@ -362,6 +469,8 @@ elements.endSession.addEventListener("click", () => {
   currentSession = null;
   currentExercise = null;
   elements.exercisePanel.hidden = true;
+  elements.configForm.hidden = false;
+  elements.trainHeading.hidden = false;
   elements.sessionMessage.textContent = "Sessão encerrada. Você pode configurar outra quando quiser.";
 });
 elements.resetProgress.addEventListener("click", resetProgress);

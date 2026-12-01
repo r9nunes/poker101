@@ -17,12 +17,16 @@ As cartas com figuras são valete (J), dama (Q) e rei (K). O ás costuma ser o v
 
 Cada pessoa recebe duas cartas privadas. Até cinco cartas comunitárias são abertas e compartilhadas por todas as pessoas que continuam na mão. As cartas comunitárias aparecem em três momentos: três de uma vez no flop, uma no turn e uma no river.
 
-Em materiais em inglês, o conjunto das cartas comunitárias também pode ser chamado de *board* (mesa).
+O conjunto das cartas comunitárias também pode ser chamado de mesa (*board*).
 
 No final, cada pessoa usa as cartas disponíveis para formar a melhor mão de cinco cartas. Veja a escolha completa em [M05 — Melhor mão de cinco cartas](m05-best-five.md).
 
 ## Confira
 
-**Q:** O 10 de espadas ganha do 10 de paus só por causa do naipe?
+**Pergunta:** Qual é o nome do naipe ♣? E como se chama J♦?
 
-**A:** Não. São cartas diferentes, mas têm o mesmo valor. Na comparação de mãos, o naipe não dá vantagem.
+**Resposta:** ♣ é paus; J♦ é valete de ouros. O naipe identifica a carta, mas não dá vantagem na comparação de mãos.
+
+**Pergunta:** O 10 de espadas ganha do 10 de paus só por causa do naipe?
+
+**Resposta:** Não. São cartas diferentes, mas têm o mesmo valor. Na comparação de mãos, o naipe não dá vantagem.

@@ -84,6 +84,10 @@ Os módulos poderão ser ampliados e reorganizados sem exigir mudanças signific
 
 Disponibilizar conteúdos teóricos organizados por módulos e assuntos, com exemplos e glossário. Na V1, incluir uma introdução ao objetivo do jogo, às cartas próprias e comunitárias, ao fluxo geral de uma mão e às formas de vencê-la, sem ensinar em detalhe as regras de apostas. A V1 também cobre cartas e mãos; a V2 acrescenta regras, posições, apostas, probabilidades e decisões estratégicas segundo No-Limit Texas Hold’em; a V3 acrescenta conteúdos necessários à revisão adaptativa e à cobertura de situações avançadas.
 
+Na V1, o conteúdo de cartas deve permitir reconhecer valores, figuras e naipes apresentados por símbolo e nome; esclarecer que o ás tem o maior valor, mas pode ser usado como baixo somente em A-2-3-4-5; e explicar os nomes das rodadas comunitárias e o momento geral em que ocorrem. Ao apresentar a hierarquia das mãos, explicar brevemente que a ordem acompanha a frequência relativa das combinações, sem exigir cálculos de probabilidade. Explicar termos necessários ao entendimento, como *showdown*, e nomes usuais de sequências, como Broadway e wheel, nos exemplos em que aparecem. Exemplos de empate e de seleção da melhor mão devem explicitar por que as cartas privadas não alteram o resultado quando a melhor mão já está integralmente na mesa.
+
+O conteúdo deve usar português claro, rótulos “Pergunta” e “Resposta” nos blocos de conferência, e uma nomenclatura consistente para traduções e termos de poker em inglês. Termos usuais em inglês devem ser explicados no glossário; no texto, apresentar o equivalente em português e o termo inglês na primeira ocorrência relevante, usando depois o português quando não houver motivo didático para repetir o inglês. Referências complementares devem ser incluídas quando enriquecerem o assunto, após verificar sua relevância e se o link está acessível.
+
 ### RF02 — Geração de exercícios (V1–V3)
 
 Gerar situações válidas, variadas e adequadas ao assunto, à habilidade e à dificuldade disponíveis em cada versão. Nos exercícios de treino, orientar a geração ao assunto/habilidade selecionados, sem fixar algoritmos ou pesos no PRD. Quando o objetivo de um exercício de V2 for ensinar probabilidades, explicitar as premissas e usar a distribuição natural pertinente. As situações de jogo deverão seguir as regras reais de No-Limit Texas Hold’em, ainda que a variedade gerada seja limitada. As capacidades evoluem assim:
@@ -99,6 +103,8 @@ Suportar os tipos correspondentes à versão disponível:
 - **V1:** identificar e ordenar combinações; comparar mãos; identificar empate; selecionar as cinco melhores cartas disponíveis.
 - **V2:** identificar ações permitidas pelas regras de no-limit, a próxima etapa ou pessoa a atuar, calcular probabilidades básicas e tomar decisões em situações válidas simuladas.
 - **V3:** incluir situações de revisão adaptativa e situações de no-limit que dependam de potes secundários ou que tenham sido adiadas da V2.
+
+Nos exercícios de comparação de mãos da V1, apresentar as cartas comunitárias e as cartas privadas de cada pessoa junto à pergunta, para que a situação possa ser resolvida sem depender de informação implícita.
 
 ### RF04 — Correção e feedback (V1–V3)
 
@@ -142,7 +148,7 @@ Na V1, permitir consultar e reiniciar o progresso local. Na V2, acrescentar expo
 
 ## 9. Requisitos não funcionais e de distribuição
 
-- **RNF01 (V1–V3) — Usabilidade:** interface simples, intuitiva e adequada a iniciantes.
+- **RNF01 (V1–V3) — Usabilidade:** interface simples, intuitiva e adequada a iniciantes. A navegação entre módulos deve levar o conteúdo recém-aberto ao início visível da área de leitura. Em exercícios de ordenação, a interação deve permitir escolher/reordenar cada item sem a etapa repetida de abrir um menu e depois selecionar uma opção. Blocos de conferência devem ocultar a resposta até a pessoa pedir para revelá-la. Cada módulo deve oferecer acesso direto à prática relacionada. Na configuração e resolução de exercícios, reduzir espaço vertical desnecessário e manter o enunciado e as opções visíveis juntos quando o tamanho da tela permitir, sem prejudicar legibilidade ou acessibilidade.
 - **RNF02 (V1–V3) — Portabilidade:** execução em navegadores modernos, por servidor local simples ou em hospedagem Web estática, sem instalação para acessar a versão hospedada.
 - **RNF03 — Funcionamento offline (V1 local; V3 hospedado, opcional):** as funcionalidades locais principais deverão funcionar sem conexão com a internet quando executadas pelo servidor local. Na versão hospedada, o suporte offline poderá ser acrescentado na V3 por meio de PWA.
 - **RNF04 (V1–V3) — Privacidade e dados:** não exigir cadastro, autenticação ou envio de dados pessoais. O progresso deverá permanecer local no navegador; sua exportação ou importação só ocorrerá por ação da pessoa, conforme RF11. Preservar os dados em atualizações da aplicação quando continuarem disponíveis no mesmo navegador e contexto de armazenamento. Se uma mudança concreta no formato dos dados exigir, implementar compatibilidade ou migração pontual. Isso não garante recuperação após a pessoa apagar os dados ou mudar de navegador, dispositivo ou origem.

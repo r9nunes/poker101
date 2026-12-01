@@ -1,5 +1,19 @@
 # Registro de iterações — Poker101
 
+## I-09 — Correções pós primeira execução
+
+- **Objetivo:** corrigir lacunas didáticas e fricções de leitura e treino identificadas após a primeira execução.
+- **Situação:** encerrada em 2026-12-01.
+- **Tickets concluídos:** T-009 — Exibir cenário do exercício “Comparar mãos”; T-010 — Completar explicações e exemplos didáticos V1; T-011 — Melhorar navegação, conferência e acesso à prática; T-012 — Simplificar ordenação e reduzir rolagem no treino. Evidências por critério nos arquivos de ticket.
+- **Tickets incompletos:** nenhum.
+- **Destino de tickets incompletos:** não se aplica. T-013 foi descoberto durante a validação e permanece no backlog como “a priorizar”, fora de I-09.
+- **Bugs bloqueadores adicionados:** nenhum.
+- **Alterações de escopo aprovadas:** nenhuma após o início da iteração; os quatro tickets e sua ordem foram autorizados pelo Product Owner.
+- **Desvios da prioridade aprovada:** nenhum; sequência T-009, T-010, T-011, T-012.
+- **Decisões relevantes:** um agente sem contexto de implementação validou independentemente T-009–T-012; todos os critérios passaram. `node --test` passou (1 teste, 0 falhas). Links internos para `glossary.md` e `m05-best-five.md` retornam 404 e foram separados em T-013.
+- **Resultado:** DoD satisfeito para T-009–T-012. Não houve publicação ou release.
+- **Próximo passo:** o Product Owner prioriza T-013 ou outros itens ainda abertos no Inbox; depois, planejar novo ciclo.
+
 ## I-01 — Núcleo verificável de avaliação de mãos
 
 - **Objetivo:** estabelecer o núcleo verificável de avaliação de mãos da V1.
