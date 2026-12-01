@@ -28,7 +28,7 @@ const TOPIC_DEFINITIONS = Object.freeze([
   Object.freeze({ id: "best-five", label: "Escolher as melhores cinco cartas", difficulties: EXERCISE_DIFFICULTIES }),
 ]);
 
-const CATEGORIES_BY_DIFFICULTY = Object.freeze({
+export const CATEGORIES_BY_DIFFICULTY = Object.freeze({
   beginner: Object.freeze(["high-card", "one-pair", "two-pair"]),
   intermediate: Object.freeze(["three-of-a-kind", "straight", "flush"]),
   advanced: Object.freeze(["full-house", "four-of-a-kind", "straight-flush"]),
@@ -98,16 +98,22 @@ export function getExerciseOptions() {
  * The optional random function is injectable for deterministic verification;
  * no seed or generator state is needed to replay the returned occurrence.
  */
-export function generateExercise({ topic, difficulty, random = Math.random } = {}) {
+export function generateExercise({ topic, difficulty, category, random = Math.random } = {}) {
   const definition = TOPIC_DEFINITIONS.find((item) => item.id === topic);
   if (!definition) throw new RangeError(`Unknown exercise topic: ${topic}`);
   if (!definition.difficulties.includes(difficulty)) {
     throw new RangeError(`Unknown difficulty for ${topic}: ${difficulty}`);
   }
   if (typeof random !== "function") throw new TypeError("random must be a function.");
+  if (category !== undefined && topic !== "identify-category") {
+    throw new TypeError("category can only be specified for identify-category exercises.");
+  }
+  if (category !== undefined && !CATEGORIES_BY_DIFFICULTY[difficulty].includes(category)) {
+    throw new RangeError(`Unknown category for ${difficulty}: ${category}`);
+  }
 
   const builders = {
-    "identify-category": buildCategoryExercise,
+    "identify-category": (level, source) => buildCategoryExercise(level, source, category),
     "order-categories": buildOrderingExercise,
     "compare-hands": buildComparisonExercise,
     "best-five": buildBestFiveExercise,
@@ -115,8 +121,8 @@ export function generateExercise({ topic, difficulty, random = Math.random } = {
   return deepFreeze(builders[topic](difficulty, random));
 }
 
-function buildCategoryExercise(difficulty, random) {
-  const category = pick(CATEGORIES_BY_DIFFICULTY[difficulty], random);
+function buildCategoryExercise(difficulty, random, selectedCategory) {
+  const category = selectedCategory ?? pick(CATEGORIES_BY_DIFFICULTY[difficulty], random);
   const cards = makeHandForCategory(category, random);
   const evaluated = evaluateFiveCardHand(cards);
   return {

@@ -22,8 +22,18 @@ O Product Owner definiu que todos os quatro tickets derivados do feedback entram
 | 10 | [T-010](tickets/T-010.md) | Completar explicações e exemplos didáticos V1 | Concluído I-09 | — |
 | 11 | [T-011](tickets/T-011.md) | Melhorar navegação, conferência e acesso à prática | Concluído I-09 | — |
 | 12 | [T-012](tickets/T-012.md) | Simplificar ordenação e reduzir rolagem no treino | Concluído I-09 | — |
-| a priorizar | [T-013](tickets/T-013.md) | Corrigir links internos de conteúdo que retornam 404 | A priorizar | — |
+
+## Histórico de prioridade aprovada para I-10 (encerrada)
+
+Em 2026-12-01, o Product Owner aprovou a ordem T-013, T-014, T-015 e T-016, seguida do planejamento da V2. Os quatro tickets compõem I-10 nessa sequência. Isso define a ordem de trabalho, sem criar atribuição de marco para T-016.
+
+| Prioridade | Ticket | Resumo | Situação | Dependências |
+|---|---|---|---|---|
+| 13 | [T-013](tickets/T-013.md) | Corrigir links internos de conteúdo que retornam 404 | Concluído I-10 | — |
+| 14 | [T-014](tickets/T-014.md) | Criar M00 introdutório em página própria antes do M01 | Concluído I-10 | — |
+| 15 | [T-015](tickets/T-015.md) | Equilibrar cobertura de categorias nas sessões de treino | Concluído I-10 | — |
+| 16 | [T-016](tickets/T-016.md) | Exibir build da aplicação e edição do material | Concluído I-10 | — |
 
 ## Nota de priorização
 
-A ordem sequencial inicial foi definida pelo Product Owner. As iterações I-01 a I-08 incluíram somente o ticket de prioridade correspondente e foram encerradas. Para I-09, o Product Owner autorizou os quatro tickets novos e a sequência 9–12 acima.
+A ordem sequencial inicial foi definida pelo Product Owner. As iterações I-01 a I-08 incluíram somente o ticket de prioridade correspondente e foram encerradas. Para I-09, o Product Owner autorizou os quatro tickets novos e a sequência 9–12. Para I-10, autorizou T-013–T-016 na sequência 13–16; todos foram concluídos. Os requisitos V2 ainda precisam ser decompostos em tickets antes do próximo planejamento.

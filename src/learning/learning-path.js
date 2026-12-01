@@ -1,10 +1,18 @@
 const RECOMMENDED_PATH = Object.freeze([
   Object.freeze({
+    id: "m00",
+    title: "Primeiros passos no Texas Hold’em",
+    order: 1,
+    contentPath: "content/v1/introduction.md",
+    practiceTopic: "identify-category",
+    available: true,
+    canStartAt: true,
+  }),
+  Object.freeze({
     id: "m01",
     title: "Cartas e baralho",
-    order: 1,
+    order: 2,
     contentPath: "content/v1/modules/m01-cards-and-deck.md",
-    introductionPath: "content/v1/introduction.md",
     practiceTopic: "identify-category",
     available: true,
     canStartAt: true,
@@ -12,7 +20,7 @@ const RECOMMENDED_PATH = Object.freeze([
   Object.freeze({
     id: "m02",
     title: "Combinações de mãos",
-    order: 2,
+    order: 3,
     contentPath: "content/v1/modules/m02-hand-combinations.md",
     practiceTopic: "identify-category",
     available: true,
@@ -21,7 +29,7 @@ const RECOMMENDED_PATH = Object.freeze([
   Object.freeze({
     id: "m03",
     title: "Hierarquia das mãos",
-    order: 3,
+    order: 4,
     contentPath: "content/v1/modules/m03-hand-ranking.md",
     practiceTopic: "order-categories",
     available: true,
@@ -30,7 +38,7 @@ const RECOMMENDED_PATH = Object.freeze([
   Object.freeze({
     id: "m04",
     title: "Desempates e kickers",
-    order: 4,
+    order: 5,
     contentPath: "content/v1/modules/m04-tiebreakers.md",
     practiceTopic: "compare-hands",
     available: true,
@@ -39,7 +47,7 @@ const RECOMMENDED_PATH = Object.freeze([
   Object.freeze({
     id: "m05",
     title: "Escolher a melhor mão de cinco cartas",
-    order: 5,
+    order: 6,
     contentPath: "content/v1/modules/m05-best-five.md",
     practiceTopic: "best-five",
     available: true,

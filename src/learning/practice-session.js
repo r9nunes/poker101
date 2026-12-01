@@ -1,4 +1,4 @@
-import { generateExercise, getExerciseOptions } from "./exercise-generator.js";
+import { CATEGORIES_BY_DIFFICULTY, generateExercise, getExerciseOptions } from "./exercise-generator.js";
 
 const SESSION_STATE = new WeakMap();
 
@@ -54,6 +54,8 @@ export function createPracticeSession({ topics, difficulty, mode, count, random 
     generatedCount: 0,
     isComplete: false,
     random,
+    topicQueue: [],
+    categoryQueue: [],
   });
   return session;
 }
@@ -64,12 +66,28 @@ export function nextExercise(session) {
   if (!state) throw new TypeError("session must be created by createPracticeSession.");
   if (state.isComplete) return { exercise: null, session };
 
-  const topicIndex = Math.floor(nextRandom(state.random) * session.topics.length);
-  const topic = session.topics[topicIndex];
-  const exercise = generateExercise({ topic, difficulty: session.difficulty, random: state.random });
+  if (state.topicQueue.length === 0) state.topicQueue = shuffle(session.topics, state.random);
+  const topic = state.topicQueue.shift();
+  let category;
+  if (topic === "identify-category") {
+    if (state.categoryQueue.length === 0) {
+      state.categoryQueue = shuffle(CATEGORIES_BY_DIFFICULTY[session.difficulty], state.random);
+    }
+    category = state.categoryQueue.shift();
+  }
+  const exercise = generateExercise({ topic, difficulty: session.difficulty, category, random: state.random });
   state.generatedCount += 1;
   if (session.mode === "fixed" && state.generatedCount >= session.count) state.isComplete = true;
   return { exercise, session };
+}
+
+function shuffle(items, random) {
+  const result = [...items];
+  for (let index = result.length - 1; index > 0; index -= 1) {
+    const swapIndex = Math.floor(nextRandom(random) * (index + 1));
+    [result[index], result[swapIndex]] = [result[swapIndex], result[index]];
+  }
+  return result;
 }
 
 function nextRandom(random) {

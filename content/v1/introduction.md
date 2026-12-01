@@ -1,4 +1,4 @@
-# Primeiros passos no Texas Hold’em
+# M00 — Primeiros passos no Texas Hold’em
 
 Texas Hold’em é uma modalidade de pôquer em que cada pessoa recebe duas cartas privadas e compartilha até cinco cartas abertas na mesa. O nome associa a modalidade ao Texas e às cartas privadas que cada pessoa mantém consigo (*hold’em*) durante a mão. A origem exata é incerta; uma resolução da Assembleia Legislativa do Texas reconhece Robstown como local de origem segundo a tradição de que a primeira mão foi jogada ali no início do século XX.
 

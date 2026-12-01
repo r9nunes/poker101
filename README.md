@@ -22,9 +22,10 @@ Não abra `index.html` diretamente como arquivo: os módulos JavaScript e o carr
 
 ## Recursos V1
 
-- Percurso recomendado M01–M05 com início livre.
+- Percurso recomendado M00–M05 com início livre.
 - Conteúdo e glossário em português.
 - Sessões de treino nos quatro tipos de exercício, com correção e feedback.
 - Progresso e reinício armazenados no navegador atual.
+- Build da aplicação e edição do material identificados no rodapé; valores mantidos em `src/version-info.js`.
 
 O uso não requer conexão com a internet quando servido localmente. Não há PWA nem suporte offline hospedado nesta versão.

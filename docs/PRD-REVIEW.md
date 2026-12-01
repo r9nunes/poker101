@@ -1,5 +1,11 @@
 # Revisão do PRD — Poker101
 
+## Decisões complementares do Product Owner — 2026-12-01
+
+- Criar M00 “Primeiros passos no Texas Hold’em” em página distinta e antes do M01. M01 continua sendo uma página própria. Esta decisão substitui a formulação anterior da V1 que proibia módulo adicional e agregava a introdução ao M01.
+- Melhorar a cobertura das categorias selecionadas nas sessões de treino para evitar concentração percebida em pares; regra de equilíbrio fica para especificação do ticket.
+- Exibir separadamente na interface o build da aplicação e a versão do material didático. O exemplo aprovado como direção é `Aplicação · build <id> · Material V1`; o identificador definitivo e sua manutenção ficam para especificação.
+
 ## Identificação do PRD avaliado
 
 - **Arquivo avaliado:** `docs/PRD.md`.

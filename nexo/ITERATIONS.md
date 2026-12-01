@@ -1,5 +1,22 @@
 # Registro de iterações — Poker101
 
+## I-10 — Pendências V1 pós primeira execução
+
+- **Objetivo:** resolver as pendências V1 aprovadas após a primeira execução, na ordem T-013–T-016.
+- **Situação:** encerrada em 2026-12-01.
+- **Tickets selecionados:** T-013 (simples), T-014 (normal), T-015 (normal) e T-016 (simples), na ordem aprovada pelo Product Owner em 2026-12-01.
+- **Escopo:** corrigir links internos de conteúdo; criar M00 em página própria antes de M01; equilibrar cobertura de categorias no treino; identificar build da aplicação e edição do material.
+- **Exclusões:** nenhum trabalho da V2 nesta iteração; planejá-la após I-10. T-016 não recebeu associação de marco de versão.
+- **Tickets concluídos:** T-013 — links internos; T-014 — M00 antes de M01; T-015 — cobertura de treino; T-016 — identificação de build/material. Evidências e critérios em cada ticket; todos os critérios passaram.
+- **Tickets incompletos:** nenhum.
+- **Destino dos incompletos:** não se aplica.
+- **Bugs bloqueadores adicionados:** nenhum.
+- **Alterações de escopo aprovadas:** nenhuma após o planejamento; sequência T-013–T-016 previamente aprovada pelo Product Owner.
+- **Desvios da prioridade:** nenhum.
+- **Decisões e validação:** T-013 reproduzido com 404 antes do conserto; testes verificaram roteamento local e links externos. T-014 e T-015 foram validados por agente independente sem contexto de implementação; todos os CAs passaram. T-016 foi verificado por teste e inspeção estrutural. `node --test` passou com 14 testes; `node --check` e `git diff --check` passaram. Validação visual em navegador não foi possível porque o suporte automatizado não respondeu.
+- **Resultado:** DoD satisfeito para T-013–T-016. Sem publicação ou release.
+- **Próximo passo:** decompor os requisitos de V2 em tickets priorizáveis e então planejar a próxima iteração.
+
 ## I-09 — Correções pós primeira execução
 
 - **Objetivo:** corrigir lacunas didáticas e fricções de leitura e treino identificadas após a primeira execução.

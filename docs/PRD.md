@@ -63,7 +63,8 @@ A partir da V2, apresentar simulações guiadas de Texas Hold’em que aplicam a
 
 | Módulo | Assunto | Habilidades desenvolvidas | Versão inicial |
 |---|---|---|---|
-| M01 | Cartas e baralho | Reconhecer valores, naipes e nomenclaturas; introduzir o objetivo e o fluxo geral de uma mão. | V1 |
+| M00 | Primeiros passos no Texas Hold’em | Compreender objetivo, participantes, estrutura geral de uma mão e vocabulário inicial. | V1 |
+| M01 | Cartas e baralho | Reconhecer valores, naipes e nomenclaturas e compreender o uso de cartas próprias e comunitárias. | V1 |
 | M02 | Combinações de mãos | Identificar categorias de mãos. | V1 |
 | M03 | Hierarquia das mãos | Ordenar e comparar combinações. | V1 |
 | M04 | Desempates | Aplicar critérios de desempate e kickers. | V1 |
@@ -76,7 +77,7 @@ A partir da V2, apresentar simulações guiadas de Texas Hold’em que aplicam a
 | M11 | Estratégia básica | Avaliar mãos iniciais, posições e decisões básicas em situações válidas de No-Limit Texas Hold’em. | V2 |
 | M12 | Simulação integrada | Aplicar os conhecimentos em situações válidas de No-Limit Texas Hold’em. | V2; situações com potes secundários na V3 |
 
-Os módulos poderão ser ampliados e reorganizados sem exigir mudanças significativas no núcleo da aplicação. A V2 usa as regras reais de No-Limit Texas Hold’em; sua limitação está na variedade de situações geradas, não na alteração das regras.
+Os módulos poderão ser ampliados e reorganizados sem exigir mudanças significativas no núcleo da aplicação. M00 apresenta os primeiros passos em página própria antes de M01; M01 continua dedicado a cartas e baralho. A V2 usa as regras reais de No-Limit Texas Hold’em; sua limitação está na variedade de situações geradas, não na alteração das regras.
 
 ## 8. Requisitos funcionais
 
@@ -95,6 +96,8 @@ Gerar situações válidas, variadas e adequadas ao assunto, à habilidade e à 
 - **V1:** cartas, combinações, hierarquia, comparação, empates e escolha da melhor mão entre cinco e sete cartas.
 - **V2:** regras, ações, posições, ordem de atuação, probabilidades e decisões em um conjunto restrito de situações válidas de No-Limit Texas Hold’em.
 - **V3:** seleção adaptativa de exercícios e ampliação das situações de no-limit, inclusive potes secundários.
+
+Na V1, as sessões devem distribuir a prática de modo a cobrir com equilíbrio as categorias selecionadas, evitando concentração persistente em poucas categorias. A especificação do incremento definirá o que conta como equilíbrio e como tratar sessões curtas, seleção parcial de categorias e repetição.
 
 ### RF03 — Tipos de exercícios (V1–V3)
 
@@ -146,6 +149,10 @@ Disponibilizar material de referência acessível durante o aprendizado: ranking
 
 Na V1, permitir consultar e reiniciar o progresso local. Na V2, acrescentar exportação e importação para backup e transferência manual entre dispositivos ou navegadores.
 
+### RF12 — Identificação de versões (versão a definir)
+
+Exibir na interface, de forma distinguível, o identificador do build da aplicação e a versão/edição do material didático em uso. Manter os identificadores em fonte consistente para que possam ser atualizados sem ambiguidade. O formato visual e a regra de incremento serão definidos no ticket.
+
 ## 9. Requisitos não funcionais e de distribuição
 
 - **RNF01 (V1–V3) — Usabilidade:** interface simples, intuitiva e adequada a iniciantes. A navegação entre módulos deve levar o conteúdo recém-aberto ao início visível da área de leitura. Em exercícios de ordenação, a interação deve permitir escolher/reordenar cada item sem a etapa repetida de abrir um menu e depois selecionar uma opção. Blocos de conferência devem ocultar a resposta até a pessoa pedir para revelá-la. Cada módulo deve oferecer acesso direto à prática relacionada. Na configuração e resolução de exercícios, reduzir espaço vertical desnecessário e manter o enunciado e as opções visíveis juntos quando o tamanho da tela permitir, sem prejudicar legibilidade ou acessibilidade.
@@ -182,7 +189,7 @@ As versões indicam a ordem de entrega das capacidades, não datas de lançament
 
 ### V1 — Fundamentos e progresso básico
 
-- Módulos M01–M05: cartas, combinações, hierarquia, desempates e cartas comunitárias. Incluir no conteúdo inicial uma visão breve do objetivo do jogo, cartas próprias/comunitárias, fluxo geral de uma mão e formas de vencer; não criar módulo adicional nem simulação.
+- Módulos M00–M05: primeiros passos, cartas, combinações, hierarquia, desempates e cartas comunitárias. M00 apresenta o objetivo do jogo, cartas próprias/comunitárias, fluxo geral de uma mão e formas de vencer em página própria antes do M01; não inclui simulação.
 - Exercícios objetivos de identificação, ordenação e comparação de mãos, empates e melhor mão entre cinco e sete cartas.
 - Conteúdo em português, termos de poker em inglês acompanhados de equivalentes em português e glossário.
 - Correção automática e feedback explicativo para exercícios objetivos.

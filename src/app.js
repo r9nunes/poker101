@@ -8,6 +8,8 @@ import {
 } from "./learning/index.js";
 import { renderMarkdown } from "./markdown-renderer.js";
 import { comparisonScenarioGroups } from "./ui/comparison-scenario.js";
+import { resolveInternalContentLink } from "./content/content-links.js";
+import { VERSION_INFO } from "./version-info.js";
 
 const CATEGORY_LABELS = {
   "high-card": "Carta alta", "one-pair": "Um par", "two-pair": "Dois pares",
@@ -53,12 +55,15 @@ const elements = {
   progressList: document.querySelector("#progress-list"),
   progressMessage: document.querySelector("#progress-message"),
   resetProgress: document.querySelector("#reset-progress"),
+  applicationBuild: document.querySelector("#application-build"),
+  materialEdition: document.querySelector("#material-edition"),
 };
 
 let currentSession = null;
 let currentExercise = null;
 let answered = false;
 let progressStore = null;
+let currentModuleId = null;
 
 function getStore() {
   if (!progressStore) progressStore = createProgressStore();
@@ -92,12 +97,13 @@ function renderPath() {
     item.append(button);
     elements.pathList.append(item);
   }
-  openModule("m01");
+  openModule("m00");
 }
 
 async function openModule(moduleId) {
   const module = getRecommendedLearningPath().find(({ id }) => id === moduleId);
   if (!module) return;
+  currentModuleId = moduleId;
   for (const button of elements.pathList.querySelectorAll("button")) {
     button.setAttribute("aria-pressed", String(button.dataset.moduleId === moduleId));
   }
@@ -108,11 +114,51 @@ async function openModule(moduleId) {
     if (responses.some((response) => !response.ok)) throw new Error("Não foi possível carregar este conteúdo.");
     const markdown = (await Promise.all(responses.map((response) => response.text()))).join("\n\n");
     elements.modulePanel.innerHTML = renderMarkdown(markdown);
+    bindInternalContentLinks();
     elements.modulePanel.scrollTop = 0;
     addModulePracticeLink(module.practiceTopic);
     elements.modulePanel.scrollIntoView({ behavior: "smooth", block: "start" });
   } catch (error) {
     elements.modulePanel.replaceChildren(makeTextElement("p", `${error.message} Confira se o Poker101 está sendo servido por um servidor local ou hospedagem estática.`, "message"));
+  }
+}
+
+function bindInternalContentLinks() {
+  for (const link of elements.modulePanel.querySelectorAll("a[href]")) {
+    const target = resolveInternalContentLink(link.getAttribute("href"));
+    if (target) link.dataset.contentTarget = target.type === "module" ? `module:${target.id}` : `reference:${target.path}`;
+  }
+}
+
+elements.modulePanel.addEventListener("click", async (event) => {
+  const link = event.target.closest("a[data-content-target]");
+  if (!link) return;
+  event.preventDefault();
+  const [type, value] = link.dataset.contentTarget.split(":", 2);
+  if (type === "module") {
+    await openModule(value);
+    return;
+  }
+  if (type === "reference") await openContentReference(value);
+});
+
+async function openContentReference(path) {
+  const sourceModuleId = currentModuleId;
+  elements.modulePanel.replaceChildren(makeTextElement("p", "Carregando referência…", "loading-message"));
+  try {
+    const response = await fetch(path);
+    if (!response.ok) throw new Error("Não foi possível carregar esta referência.");
+    elements.modulePanel.innerHTML = renderMarkdown(await response.text());
+    bindInternalContentLinks();
+    const back = document.createElement("button");
+    back.type = "button";
+    back.className = "button button-secondary module-reference-back";
+    back.textContent = "Voltar ao módulo";
+    back.addEventListener("click", () => openModule(sourceModuleId));
+    elements.modulePanel.prepend(back);
+    elements.modulePanel.scrollIntoView({ behavior: "smooth", block: "start" });
+  } catch (error) {
+    elements.modulePanel.replaceChildren(makeTextElement("p", error.message, "message"));
   }
 }
 
@@ -460,6 +506,8 @@ function makeTextElement(tagName, text, className = "") {
 
 function capitalize(value) { return value.charAt(0).toUpperCase() + value.slice(1); }
 
+elements.applicationBuild.textContent = `Aplicação · build ${VERSION_INFO.applicationBuild}`;
+elements.materialEdition.textContent = `Material ${VERSION_INFO.materialEdition}`;
 for (const button of elements.viewButtons) button.addEventListener("click", () => showView(button.dataset.viewButton));
 elements.configForm.addEventListener("submit", startSession);
 elements.mode.addEventListener("change", syncModeFields);

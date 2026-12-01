@@ -12,6 +12,9 @@ Fonte: [`docs/PRD.md`](../docs/PRD.md), revisado após a revisão complementar r
 - **R-06 — Progresso local:** registrar exercícios, acertos e erros por assunto entre sessões; permitir consultar e reiniciar o progresso; preservar dados em atualizações enquanto permanecerem disponíveis no mesmo navegador/contexto de armazenamento.
 - **R-07 — Execução e interface:** aplicação client-side, estática e sem dependências externas para suas funções principais; uso offline na execução por servidor local simples; compatibilidade com navegadores modernos e responsividade desde a V1, com computadores priorizados. Ao navegar entre módulos, levar a área de leitura ao início do novo conteúdo. Oferecer interação direta para ordenar categorias, ocultar respostas dos blocos de conferência até solicitação, permitir acesso direto à prática de cada módulo e reduzir rolagem desnecessária em exercícios sem comprometer legibilidade ou acessibilidade.
 - **R-08 — Percurso de aprendizagem:** sugerir uma sequência de assuntos, permitindo que a pessoa comece por outro assunto disponível.
+- **R-09 — Módulo introdutório M00 (V1):** apresentar “Primeiros passos no Texas Hold’em” em uma página própria, antes do M01. O M01 permanece em página distinta; o M00 não substitui nem incorpora o conteúdo de cartas do M01.
+- **R-10 — Cobertura de categorias no treino (V1):** sessões de treino devem oferecer cobertura mais equilibrada das categorias selecionadas, reduzindo a impressão de foco excessivo em pares. A política exata de distribuição e repetição será definida na especificação do ticket.
+- **R-11 — Identificação de versão na interface:** informar separadamente a versão/build da aplicação e a edição do material didático, em local visível e com identificadores mantidos de forma consistente. O formato e o escopo de atualização serão definidos na especificação do ticket.
 
 ## Requisitos de versões posteriores
 
