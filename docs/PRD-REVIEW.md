@@ -1,4 +1,4 @@
-# Revisão do PRD — Poker Trainer
+# Revisão do PRD — Poker101
 
 ## Identificação do PRD avaliado
 
@@ -12,9 +12,9 @@
 
 O PRD apresenta uma proposta coerente de ferramenta didática para iniciantes, com modalidade delimitada a Texas Hold'em, prática com feedback, evolução incremental e uma arquitetura compatível com hospedagem estática. A classificação e comparação de mãos, a escolha das cinco melhores cartas entre até sete, e o treino repetido formam uma base adequada para um MVP de fundamentos.
 
-A entrevista resolveu as decisões centrais de escopo, regras, execução local, empates, idioma, arquitetura, progresso e navegação. O PRD foi atualizado para separar os requisitos em V1 (fundamentos e progresso básico), V2 (simulação simplificada, probabilidades, estratégia básica e exportação/importação) e V3 (revisão adaptativa e evolução para no-limit).
+A entrevista resolveu as decisões centrais de escopo, regras, execução local, empates, idioma, arquitetura, progresso e navegação. O PRD foi atualizado para separar os requisitos em V1 (fundamentos e progresso básico), V2 (simulação restrita a situações válidas de no-limit, probabilidades, estratégia básica e exportação/importação) e V3 (revisão adaptativa e evolução para no-limit).
 
-**Parecer final:** o PRD revisado está coerente com as decisões registradas e pronto para orientar o planejamento da V1. Não há evidência de erro factual de poker no documento avaliado. Detalhes de regras didáticas e critérios pedagógicos mais específicos ficam para os incrementos; o PRD não fixa metas numéricas de aprendizagem, conforme decisão do Product Owner.
+**Parecer final:** o PRD revisado está coerente com as decisões registradas e pronto para orientar o planejamento da V1. Não há evidência de erro factual de poker no documento avaliado. Detalhes das situações válidas de no-limit e critérios pedagógicos mais específicos ficam para os incrementos; o PRD não fixa metas numéricas de aprendizagem, conforme decisão do Product Owner.
 
 ## Referências consultadas
 
@@ -250,3 +250,163 @@ A revisão pós-alteração confirmou que:
 
 **Parecer final: aprovado com ressalvas.** `docs/PRD.md` está pronto para orientar o planejamento da V1. A estrutura didática exata das apostas simplificadas, as metas ou critérios mais detalhados de domínio e a implementação interna dos módulos devem ser resolvidas nos respectivos incrementos. O PRD deliberadamente não fixa metas numéricas de aprendizagem.
 
+
+
+## Revisão complementar — Avaliação independente
+
+Avaliação iniciada em 2026-12-01 a partir de `docs/PRD-REVIEW-COMPLEMENTARY.md`. O PRD não foi alterado nesta etapa. Esta seção complementa o histórico anterior sem reescrevê-lo.
+
+### IND-001 — Nome do produto
+
+- **Procedência:** divergência textual no título e referências do PRD/revisão.
+- **Severidade revisada:** Baixa.
+- **Avaliação:** procedente. O PRD ainda usa “Poker Trainer”, enquanto a decisão registrada do Product Owner estabelece Poker101.
+- **Conflito com decisões anteriores:** nenhum; a decisão do nome já existe.
+- **Tratamento recomendado:** atualizar o nome visível no PRD para Poker101 e o título corrente do relatório. Preservar em nota histórica que a rodada anterior avaliou o documento sob o título Poker Trainer.
+- **Decisão necessária:** não; aplicação da decisão já aprovada.
+
+### IND-002 — Usar regras reais de no-limit e restringir as situações da V2
+
+- **Procedência:** risco não resolvido pela decisão anterior de usar “regras didáticas simplificadas” na simulação da V2.
+- **Severidade revisada:** Média.
+- **Avaliação:** recomendação pertinente. Alterar regras reais pode ensinar conceitos que depois precisem ser desaprendidos, além de exigir mudanças no avaliador e na engine. “Simplificado” pode se referir às situações geradas, em vez de às regras aplicadas.
+- **Alternativa A:** manter regras didáticas simplificadas na V2 e migrar para no-limit na V3. Menor complexidade inicial, mas risco de transferência incorreta do que foi aprendido e retrabalho na mudança de regras.
+- **Alternativa B:** adotar regras de no-limit como referência desde a V2 e restringir os exercícios a situações válidas que evitem casos ainda fora do escopo, como potes secundários. A V2 implementa menos casos, mas cada caso ensinado segue as regras reais; a V3 amplia a cobertura.
+- **Recomendação:** B. É possível limitar a variedade de situações sem definir uma variante de regras incorreta. A especificação dos casos válidos pode ser feita no incremento.
+- **Conflito com decisões anteriores:** reconsidera DOM-001 e a divisão V1–V3 aceita pelo Product Owner; não deve ser aplicada sem nova decisão explícita.
+- **Decisão necessária:** sim, escolher A ou B.
+
+### IND-003 — Introdução ao funcionamento do poker na V1
+
+- **Procedência:** os módulos da V1 começam por cartas e mãos, sem apresentar explicitamente o objetivo e o fluxo geral de uma mão.
+- **Severidade revisada:** Média.
+- **Avaliação:** procedente. Iniciantes podem aprender ranking de mãos sem entender para que usam as cartas, quando as comunitárias aparecem ou como uma mão termina.
+- **Alternativas:** criar um novo módulo M00; ou acrescentar uma breve introdução teórica à sequência existente, sem abrir módulo nem construir simulação.
+- **Recomendação:** incluir uma introdução curta na V1 (objetivo, cartas próprias/comunitárias, sequência geral e formas de vencer) como conteúdo de orientação ligado aos módulos existentes. Apresentar apostas e ações só em nível panorâmico, deixando regras corretas e prática de ações para V2. Isso atende à lacuna sem criar um incremento de motor ou uma estrutura curricular adicional.
+- **Conflito com decisões anteriores:** nenhum substantivo; adiciona conteúdo teórico dentro da V1 já aprovada.
+- **Decisão necessária:** sim, aceitar a introdução enxuta ou adiar.
+
+### IND-004 — Distribuição pedagógica dos exercícios
+
+- **Procedência:** a geração aleatória simples pode raramente produzir algumas categorias e não garantir cobertura do assunto que a pessoa escolheu.
+- **Severidade revisada:** Média.
+- **Avaliação:** procedente para exercícios de treino. O produto já permite selecionar assunto; para cumprir essa promessa, a geração precisa produzir exercícios adequados ao objetivo selecionado. Isso não deve ser confundido com ensinar a frequência natural das mãos.
+- **Tratamento recomendado:** declarar que a geração de treino é orientada ao assunto/habilidade escolhidos. Nos exercícios de probabilidade, explicar as premissas e usar a distribuição natural pertinente ao problema. Não definir algoritmo, pesos ou frequência fixa no PRD.
+- **Dependência:** alinhar geração por objetivo com seleção de assunto em RF05; separar de cálculo de probabilidades da V2.
+- **Conflito com decisões anteriores:** nenhum.
+- **Decisão necessária:** não parece necessária; decorre do treino por assunto aprovado. Registrar no PRD após aprovação geral das alterações.
+
+### IND-005 — Aceitar respostas equivalentes
+
+- **Procedência:** alguns exercícios podem ter mais de uma seleção concreta de cartas que produz a mesma mão válida.
+- **Severidade revisada:** Média.
+- **Avaliação:** procedente e relacionado à correção do produto. Um exercício não deve marcar como errada uma seleção diferente que represente uma mão de mesmo valor pelas regras aplicáveis.
+- **Tratamento recomendado:** explicitar em RF04 que o avaliador aceita todas as respostas objetivamente válidas/equivalentes para a situação. O critério compara o resultado da mão, não exige uma única representação de cartas quando várias são corretas.
+- **Conflito com decisões anteriores:** nenhum; concretiza correção objetiva já aprovada.
+- **Decisão necessária:** não; recomendação de correção e avaliação.
+
+### IND-006 — Preservar progresso durante atualizações
+
+- **Procedência:** o PRD fala em persistência local e evolução dos dados, mas não explicita o que acontece ao atualizar a aplicação.
+- **Severidade revisada:** Média.
+- **Avaliação:** procedente, com limite importante. Em produto local, é razoável preservar os dados em atualizações feitas no mesmo navegador e contexto de armazenamento, desde que os dados não sejam apagados. Não é possível prometer preservação se a pessoa limpar o armazenamento, trocar de navegador/dispositivo ou mudar a origem; a exportação/importação prevista para V2 cobre parte da transferência manual.
+- **Tratamento recomendado:** estabelecer preservação do progresso disponível em atualizações compatíveis, e compatibilidade/migração apenas quando uma mudança concreta no formato dos dados exigir. Não exigir infraestrutura genérica de migração.
+- **Conflito com decisões anteriores:** nenhum, se limitada ao mesmo navegador/contexto e condicionada à persistência local; não altera a decisão de exportar/importar na V2.
+- **Decisão necessária:** não, salvo se o Product Owner desejar prometer uma garantia mais ampla que o armazenamento local permite.
+
+### IND-007 — Manter simples a reprodução de exercícios
+
+- **Procedência:** “reproduzir exatamente” poderia ser interpretado como exigir seeds, versões de geradores ou reprodução histórica sofisticada.
+- **Severidade revisada:** Baixa.
+- **Avaliação:** recomendação procedente e já alinhada à decisão do Product Owner de guardar os dados concretos da ocorrência.
+- **Tratamento recomendado:** nenhuma alteração substantiva necessária. Manter RNF08 e a decisão já registrada de salvar os dados suficientes do exercício; deixar formato de registro para o incremento. Não exigir seed, versionamento de geradores ou subsistema de replay.
+- **Conflito com decisões anteriores:** nenhum; reforça ARC-002.
+- **Decisão necessária:** não.
+
+### IND-008 — Evitar abstrações prematuras
+
+- **Procedência:** referências a preparação para versões futuras podem ser interpretadas como obrigação de construir agora componentes sem uso.
+- **Severidade revisada:** Baixa.
+- **Avaliação:** risco plausível. A decisão anterior autoriza módulos lógicos e preparação dos dados para revisão adaptativa; não autoriza implementar serviços, motor completo no-limit ou lógica adaptativa antes das versões correspondentes.
+- **Tratamento recomendado:** acrescentar uma diretriz curta: preparar evolução por separação de responsabilidades, baixo acoplamento e preservação dos dados necessários; implementar apenas abstrações necessárias à versão corrente e refatorar quando a evolução concreta exigir. Não criar subsistemas genéricos antecipadamente.
+- **Conflito com decisões anteriores:** nenhum; explicita o alcance da decisão ARC-003.
+- **Decisão necessária:** não parece necessária, pois limita a preparação futura sem retirar a capacidade de evoluir já aprovada.
+
+### IND-009 — Referência a serviços separados
+
+- **Procedência:** a possibilidade de separar serviços no futuro pode soar como direção arquitetural apesar da aplicação client-side.
+- **Severidade revisada:** Baixa.
+- **Avaliação:** recomendação parcialmente procedente. O PRD não deve sugerir que serviços separados estejam planejados ou sejam necessários. Porém, o Product Owner já decidiu que podem ser reconsiderados no futuro; apagar essa possibilidade reverteria a decisão sem necessidade.
+- **Tratamento recomendado:** manter uma referência neutra de que não há serviços separados planejados para V1–V3 e que a separação só será reconsiderada se requisitos futuros justificarem. Preservar a independência do núcleo da interface e a possibilidade futura de CLI.
+- **Conflito com decisões anteriores:** a remoção total conflitaria com ARC-003; a formulação neutra preserva a decisão e reduz a impressão de compromisso.
+- **Decisão necessária:** não, salvo se o Product Owner quiser substituir a decisão anterior.
+
+### Questões para entrevista
+
+- **Q15 (IND-002):** decidir se a V2 deve usar regras reais de no-limit com variedade de situações restrita, ou manter regras didáticas modificadas até a V3.
+- **Q16 (IND-003):** decidir se a V1 deve receber uma introdução teórica enxuta sobre o funcionamento geral de uma mão.
+
+As demais recomendações não exigem nova decisão de produto neste momento; serão incluídas na proposta de alterações para aprovação ou mantidas como decisões de implementação dos incrementos, conforme acima.
+
+
+### Entrevista complementar — Decisões registradas
+
+A entrevista adaptativa foi concluída com duas questões decisórias:
+
+- **Q15 / IND-002 — resposta B:** reconsiderar DOM-001. A V2 deverá usar regras reais de No-Limit Texas Hold’em nos casos que apresenta, limitando a geração a situações válidas e excluindo situações que exijam potes secundários. A V3 amplia a cobertura para incluí-los. Fica substituída a decisão anterior de usar regras de apostas modificadas/simplificadas na V2; a V2 continua sendo limitada quanto à variedade de situações, não quanto à correção das regras.
+- **Q16 / IND-003 — resposta A:** incluir na V1 uma introdução teórica breve sobre o objetivo do jogo, cartas próprias e comunitárias, sequência geral e formas de vencer. Inserir o conteúdo nos módulos existentes, sem criar M00, implementar simulação ou ensinar em detalhe as regras de apostas da V2.
+
+### T03 — Proposta consolidada de alterações em `docs/PRD.md`
+
+| Descoberta | Seção/requisito afetado | Alteração proposta | Impacto/decisão |
+|---|---|---|---|
+| IND-001 | Título e visão do produto; título corrente do relatório | Usar Poker101 como nome do produto. Manter nota de que a revisão anterior avaliou um documento intitulado Poker Trainer. | Já decidido anteriormente; sem nova decisão. |
+| IND-002 | Seções 6, 7, RF03/RF09, seção 10 e roadmap V2/V3 | Definir No-Limit Texas Hold’em como regras de referência já na V2. Restringir a geração a situações válidas sem potes secundários; ampliar cobertura e potes secundários na V3. Não apresentar regras modificadas como poker real. | Aprovado na Q15. Substitui explicitamente a decisão anterior DOM-001 sobre regras didáticas modificadas na V2. |
+| IND-003 | Conteúdo M01/início do curso, seção 11 V1 e critérios V1 | Acrescentar introdução teórica enxuta à V1 dentro do conteúdo existente; não criar M00 nem simulação. | Aprovado na Q16; baixo impacto de escopo. |
+| IND-004 | RF02/RF05, V1 e exercícios de probabilidade V2 | Orientar exercícios de treino pelo assunto/habilidade selecionados. Quando o objetivo for ensinar probabilidade, apresentar e usar a distribuição natural pertinente, com premissas explícitas. Sem fixar algoritmo ou pesos. | Decorre do treino por assunto e não amplia o escopo. |
+| IND-005 | RF04 e corretude | Aceitar toda resposta que resulte numa mão objetivamente válida e equivalente para a situação, mesmo que a seleção de cartas seja diferente. | Esclarecimento da correção objetiva; sem nova decisão necessária. |
+| IND-006 | RNF04, RF11 e arquitetura Progress | Preservar o progresso em atualizações quando os dados permanecerem no mesmo navegador/contexto de armazenamento e não forem apagados. Fazer compatibilidade ou migração pontual quando uma evolução de formato exigir; não prometer recuperação após limpeza ou transferência de origem. Exportação/importação da V2 continua sendo o mecanismo de transferência manual. | Compatível com persistência local e decisões anteriores; sem garantia além do que o armazenamento local permite. |
+| IND-007 | RNF08 e arquitetura Progress | Manter a reprodução exata guardando os dados concretos da ocorrência. Não exigir seed, histórico versionado de geradores ou subsistema genérico de replay. | Já coberto; ajuste de redação para evitar interpretação excessiva. |
+| IND-008 | Diretrizes técnicas | Preparar evolução por separação de responsabilidades, baixo acoplamento e preservação dos dados necessários; implementar apenas abstrações necessárias à versão corrente e refatorar quando uma evolução concreta exigir. Não criar subsistemas genéricos antecipadamente. | Compatível com o princípio aprovado de módulos lógicos; não cria requisito funcional. |
+| IND-009 | Diretrizes técnicas e evoluções posteriores | Retirar serviços separados de qualquer sugestão de roadmap V1–V3. Manter apenas que poderão ser reconsiderados após V3 se requisitos concretos justificarem; preservar independência do núcleo da interface e possibilidade de CLI. | Mantém a decisão anterior do Product Owner sem sugerir compromisso arquitetural. |
+
+### Questões não reabertas ou adiadas
+
+- Não foi necessário decidir formato de seed, versão de gerador ou replay; o PRD mantém armazenamento simples da situação concreta.
+- Não foi necessário definir algoritmo, pesos ou distribuição de exercícios; isso pertence ao desenho do gerador no incremento, sob os princípios registrados para IND-004.
+- Migrações genéricas não serão implementadas antecipadamente. A preservação é limitada ao armazenamento local que continua disponível.
+- Serviços separados não fazem parte das versões atuais. A possibilidade futura fica condicionada a requisitos que a justifiquem.
+
+### Ponto de controle T03
+
+A proposta consolidada acima foi aprovada explicitamente pelo Product Owner antes das alterações em `docs/PRD.md`. O histórico da primeira revisão e a decisão anterior substituída foram preservados; a mudança de DOM-001 foi registrada como reconsideração aprovada, com justificativa pedagógica e de correção das regras.
+
+
+### T04–T05 — Alterações aplicadas e verificação
+
+O Product Owner aprovou explicitamente o pacote consolidado. As alterações aprovadas foram aplicadas a `docs/PRD.md`:
+
+| IND | Resolução aplicada |
+|---|---|
+| IND-001 | Nome atual atualizado para Poker101. O título da revisão anterior sob “Poker Trainer” fica registrado como histórico. |
+| IND-002 | A decisão anterior DOM-001 foi substituída: as situações da V2 seguem regras reais de No-Limit Texas Hold’em. A V2 limita a variedade dos cenários e exclui potes secundários; a V3 amplia a cobertura para incluí-los. A limitação é de cenários, não de regras. |
+| IND-003 | Visão introdutória teórica adicionada ao conteúdo V1 dentro de M01/conteúdo inicial; sem M00 ou simulação adicional. |
+| IND-004 | Geração de treino orientada ao assunto/habilidade selecionados. Exercícios de probabilidade usam a distribuição natural pertinente com premissas explícitas. Algoritmos e pesos ficam para os incrementos. |
+| IND-005 | RF04 passou a exigir aceitação de respostas objetivamente válidas/equivalentes, incluindo seleções de cartas diferentes que formem mãos de força equivalente. |
+| IND-006 | RNF04 prevê preservação em atualizações quando o armazenamento permanecer disponível no mesmo navegador/contexto. Compatibilidade ou migração será pontual; dados apagados ou de outra origem/dispositivo não têm garantia de recuperação. |
+| IND-007 | RNF08 manteve reprodução exata mediante registro dos dados concretos do exercício; não exige seed nem histórico versionado de geradores. |
+| IND-008 | Diretriz técnica limita preparação futura a separação de responsabilidades, baixo acoplamento e dados necessários; proíbe subsistemas genéricos sem uso na versão corrente. |
+| IND-009 | Serviços separados não estão planejados para V1–V3; podem ser reconsiderados após V3 somente se requisitos concretos justificarem. Independência da interface e possibilidade futura de CLI foram mantidas. |
+
+A revisão documental pós-alteração verificou que:
+
+- As referências a regras didáticas modificadas na V2 foram removidas; a simulação V2 e os requisitos associados dizem explicitamente que as situações suportadas seguem as regras reais de no-limit.
+- O escopo V3 amplia os tipos de situações e inclui potes secundários, sem sugerir que as regras de no-limit só passem a existir na V3.
+- A introdução teórica V1 não exige o motor de simulação nem adiciona um módulo formal.
+- Os requisitos de geração por objetivo, resposta equivalente, manutenção local de progresso e reprodução simples estão refletidos sem algoritmos ou migrações genéricas.
+- O histórico da primeira revisão foi preservado. DOM-001 continua registrado com a decisão original, e esta seção documenta sua substituição após a entrevista complementar.
+- As duas decisões pedidas ao Product Owner foram respondidas: Q15-B e Q16-A. As outras recomendações foram tratadas como esclarecimentos compatíveis com decisões já aprovadas ou detalhes dos incrementos.
+
+Não foram identificados problemas impeditivos para planejar a V1. A definição dos casos válidos de no-limit da V2, incluindo quais cenários não geram potes secundários, fica para a especificação desse incremento; isso não exige especificação detalhada no PRD.
+
+**Parecer da revisão complementar: aprovado para iniciar o planejamento da V1.** O PRD estabelece regras corretas como referência para a simulação V2, um conjunto limitado de cenários nessa versão e evolução gradual para coberturas mais amplas. O relatório mantém o parecer anterior como registro histórico e considera esta revisão complementar conclusiva.

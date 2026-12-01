@@ -1,8 +1,8 @@
-# PRD — Poker Trainer
+# PRD — Poker101
 
 ## 1. Visão do produto
 
-Poker Trainer é uma ferramenta interativa de aprendizagem de poker, voltada principalmente a iniciantes. Combina teoria, exercícios dinâmicos, feedback e simulações para ensinar progressivamente os fundamentos e, em versões posteriores, regras e decisões mais complexas.
+Poker101 é uma ferramenta interativa de aprendizagem de poker, voltada principalmente a iniciantes. Combina teoria, exercícios dinâmicos, feedback e simulações para ensinar progressivamente os fundamentos e, em versões posteriores, regras e decisões mais complexas.
 
 O foco é ensinar a jogar poker, não oferecer uma plataforma de partidas por dinheiro ou um jogo completo contra pessoas.
 
@@ -10,7 +10,7 @@ O foco é ensinar a jogar poker, não oferecer uma plataforma de partidas por di
 
 Materiais gratuitos sobre poker — como vídeos, artigos, cursos e simuladores — podem deixar o aprendizado fragmentado, passivo e pouco estruturado. Iniciantes precisam aprender regras e terminologia, reconhecer padrões e praticar repetidamente para consolidar os conceitos.
 
-Simuladores tradicionais permitem jogar, mas nem sempre oferecem exercícios focados, explicações e acompanhamento das dificuldades. O Poker Trainer organiza esses recursos numa experiência progressiva e autônoma.
+Simuladores tradicionais permitem jogar, mas nem sempre oferecem exercícios focados, explicações e acompanhamento das dificuldades. O Poker101 organiza esses recursos numa experiência progressiva e autônoma.
 
 ## 3. Objetivos
 
@@ -57,52 +57,52 @@ Na V1 e na V2, a pessoa poderá escolher conteúdos e assuntos para rever. A rec
 
 ### 6.4. Simular
 
-A partir da V2, apresentar uma simulação guiada de Texas Hold’em com regras de apostas didáticas simplificadas. A V3 poderá ampliar a simulação para as regras completas de no-limit e situações que envolvam potes secundários.
+A partir da V2, apresentar simulações guiadas de Texas Hold’em que aplicam as regras reais de No-Limit Texas Hold’em às situações apresentadas. Para limitar o escopo, a V2 deverá gerar apenas situações válidas que não exijam potes secundários. Na V3, ampliar a cobertura para incluir essas e outras situações antes adiadas.
 
 ## 7. Conteúdo programático
 
 | Módulo | Assunto | Habilidades desenvolvidas | Versão inicial |
 |---|---|---|---|
-| M01 | Cartas e baralho | Reconhecer valores, naipes e nomenclaturas. | V1 |
+| M01 | Cartas e baralho | Reconhecer valores, naipes e nomenclaturas; introduzir o objetivo e o fluxo geral de uma mão. | V1 |
 | M02 | Combinações de mãos | Identificar categorias de mãos. | V1 |
 | M03 | Hierarquia das mãos | Ordenar e comparar combinações. | V1 |
 | M04 | Desempates | Aplicar critérios de desempate e kickers. | V1 |
 | M05 | Cartas comunitárias | Identificar a melhor mão de cinco cartas entre até sete disponíveis. | V1 |
-| M06 | Ações | Compreender fold (desistir), check (mesa), call (pagar), bet (apostar), raise (aumentar a aposta) e all-in (apostar todas as fichas), conforme as regras didáticas. | V2 |
+| M06 | Ações | Compreender fold (desistir), check (mesa), call (pagar), bet (apostar), raise (aumentar a aposta) e all-in (apostar todas as fichas), segundo as regras reais de No-Limit Texas Hold’em, nas situações suportadas. | V2 |
 | M07 | Rodadas | Compreender pré-flop, flop, turn, river e showdown (revelação das mãos). | V2 |
 | M08 | Posições | Compreender dealer (botão), blinds (apostas obrigatórias), posições e ordem de atuação. | V2 |
-| M09 | Apostas | Compreender fichas, stacks (pilhas de fichas), potes e valores de apostas. | V2; regras completas de no-limit na V3 |
+| M09 | Apostas | Compreender fichas, stacks (pilhas de fichas), potes e valores de apostas segundo No-Limit Texas Hold’em. | V2; situações com potes secundários na V3 |
 | M10 | Probabilidades | Compreender outs, odds, pot odds e equity, com premissas explicitadas nos exercícios. | V2 |
-| M11 | Estratégia básica | Avaliar mãos iniciais, posições e decisões básicas em situações didáticas. | V2 |
-| M12 | Simulação integrada | Aplicar os conhecimentos em situações de jogo. | V2; regras completas de no-limit na V3 |
+| M11 | Estratégia básica | Avaliar mãos iniciais, posições e decisões básicas em situações válidas de No-Limit Texas Hold’em. | V2 |
+| M12 | Simulação integrada | Aplicar os conhecimentos em situações válidas de No-Limit Texas Hold’em. | V2; situações com potes secundários na V3 |
 
-Os módulos poderão ser ampliados e reorganizados sem exigir mudanças significativas no núcleo da aplicação. A classificação de mãos segue Texas Hold’em; a simplificação da V2 limita-se às regras de apostas e às situações simuladas.
+Os módulos poderão ser ampliados e reorganizados sem exigir mudanças significativas no núcleo da aplicação. A V2 usa as regras reais de No-Limit Texas Hold’em; sua limitação está na variedade de situações geradas, não na alteração das regras.
 
 ## 8. Requisitos funcionais
 
 ### RF01 — Conteúdo didático (V1–V3)
 
-Disponibilizar conteúdos teóricos organizados por módulos e assuntos, com exemplos e glossário. A V1 cobre cartas e mãos; a V2 acrescenta regras, posições, apostas, probabilidades e decisões estratégicas; a V3 acrescenta conteúdos necessários à revisão adaptativa e à evolução para no-limit.
+Disponibilizar conteúdos teóricos organizados por módulos e assuntos, com exemplos e glossário. Na V1, incluir uma introdução ao objetivo do jogo, às cartas próprias e comunitárias, ao fluxo geral de uma mão e às formas de vencê-la, sem ensinar em detalhe as regras de apostas. A V1 também cobre cartas e mãos; a V2 acrescenta regras, posições, apostas, probabilidades e decisões estratégicas segundo No-Limit Texas Hold’em; a V3 acrescenta conteúdos necessários à revisão adaptativa e à cobertura de situações avançadas.
 
 ### RF02 — Geração de exercícios (V1–V3)
 
-Gerar situações válidas, variadas e adequadas ao assunto e à dificuldade disponível em cada versão:
+Gerar situações válidas, variadas e adequadas ao assunto, à habilidade e à dificuldade disponíveis em cada versão. Nos exercícios de treino, orientar a geração ao assunto/habilidade selecionados, sem fixar algoritmos ou pesos no PRD. Quando o objetivo de um exercício de V2 for ensinar probabilidades, explicitar as premissas e usar a distribuição natural pertinente. As situações de jogo deverão seguir as regras reais de No-Limit Texas Hold’em, ainda que a variedade gerada seja limitada. As capacidades evoluem assim:
 
 - **V1:** cartas, combinações, hierarquia, comparação, empates e escolha da melhor mão entre cinco e sete cartas.
-- **V2:** regras, ações, posições, ordem de atuação, probabilidades e decisões em situações simplificadas.
-- **V3:** seleção adaptativa de exercícios e situações adicionais de no-limit, inclusive potes secundários.
+- **V2:** regras, ações, posições, ordem de atuação, probabilidades e decisões em um conjunto restrito de situações válidas de No-Limit Texas Hold’em.
+- **V3:** seleção adaptativa de exercícios e ampliação das situações de no-limit, inclusive potes secundários.
 
 ### RF03 — Tipos de exercícios (V1–V3)
 
 Suportar os tipos correspondentes à versão disponível:
 
 - **V1:** identificar e ordenar combinações; comparar mãos; identificar empate; selecionar as cinco melhores cartas disponíveis.
-- **V2:** identificar ações permitidas, a próxima etapa ou pessoa a atuar, calcular probabilidades básicas e tomar decisões em situações simuladas.
-- **V3:** incluir situações de revisão adaptativa e regras completas de no-limit, conforme o escopo da versão.
+- **V2:** identificar ações permitidas pelas regras de no-limit, a próxima etapa ou pessoa a atuar, calcular probabilidades básicas e tomar decisões em situações válidas simuladas.
+- **V3:** incluir situações de revisão adaptativa e situações de no-limit que dependam de potes secundários ou que tenham sido adiadas da V2.
 
 ### RF04 — Correção e feedback (V1–V3)
 
-Corrigir automaticamente exercícios com respostas objetivas e explicar a resposta correta e os critérios utilizados. Na V2, em exercícios estratégicos, distinguir ações inválidas, possíveis e recomendadas, explicitando as premissas usadas. Na V3, usar o histórico para selecionar revisões, sem substituir a explicação de cada resposta.
+Corrigir automaticamente exercícios com respostas objetivas e explicar a resposta correta e os critérios utilizados. Aceitar todas as respostas objetivamente válidas para a situação, inclusive seleções diferentes de cartas que resultem numa mão de força equivalente. Na V2, em exercícios estratégicos, distinguir ações inválidas, possíveis e recomendadas, explicitando as premissas usadas. Na V3, usar o histórico para selecionar revisões, sem substituir a explicação de cada resposta.
 
 ### RF05 — Sessões de treinamento (V1–V3)
 
@@ -130,7 +130,7 @@ Na V3, recomendar exercícios e conteúdos com base no histórico, priorizando a
 
 ### RF09 — Simulação guiada (V2–V3)
 
-Na V2, simular uma mão de Texas Hold’em apresentando progressivamente cartas, jogadores, posições, apostas e ações disponíveis, e explicar as regras e consequências. Incluir empates e divisão do pote. As situações geradas não deverão exigir potes secundários. Na V3, evoluir para regras completas de no-limit e incluir situações com potes secundários.
+Na V2, simular uma mão de Texas Hold’em apresentando progressivamente cartas, jogadores, posições, apostas e ações disponíveis, e explicar as regras e consequências. Aplicar as regras reais de No-Limit Texas Hold’em a todas as situações apresentadas. Incluir empates e divisão do pote; restringir a geração a situações válidas que não exijam potes secundários. Na V3, ampliar a cobertura para incluir situações com potes secundários e outras situações de no-limit adiadas da V2.
 
 ### RF10 — Consulta rápida (V1–V3)
 
@@ -145,30 +145,30 @@ Na V1, permitir consultar e reiniciar o progresso local. Na V2, acrescentar expo
 - **RNF01 (V1–V3) — Usabilidade:** interface simples, intuitiva e adequada a iniciantes.
 - **RNF02 (V1–V3) — Portabilidade:** execução em navegadores modernos, por servidor local simples ou em hospedagem Web estática, sem instalação para acessar a versão hospedada.
 - **RNF03 — Funcionamento offline (V1 local; V3 hospedado, opcional):** as funcionalidades locais principais deverão funcionar sem conexão com a internet quando executadas pelo servidor local. Na versão hospedada, o suporte offline poderá ser acrescentado na V3 por meio de PWA.
-- **RNF04 (V1–V3) — Privacidade e dados:** não exigir cadastro, autenticação ou envio de dados pessoais. O progresso deverá permanecer local no navegador; sua exportação ou importação só ocorrerá por ação da pessoa, conforme RF11.
+- **RNF04 (V1–V3) — Privacidade e dados:** não exigir cadastro, autenticação ou envio de dados pessoais. O progresso deverá permanecer local no navegador; sua exportação ou importação só ocorrerá por ação da pessoa, conforme RF11. Preservar os dados em atualizações da aplicação quando continuarem disponíveis no mesmo navegador e contexto de armazenamento. Se uma mudança concreta no formato dos dados exigir, implementar compatibilidade ou migração pontual. Isso não garante recuperação após a pessoa apagar os dados ou mudar de navegador, dispositivo ou origem.
 - **RNF05 (V1–V3) — Correção:** regras de poker e mecanismos de avaliação deverão ser verificáveis por testes automatizados.
 - **RNF06 (V1–V3) — Extensibilidade:** permitir adicionar conteúdos, exercícios e recursos sem exigir mudanças significativas no núcleo.
 - **RNF07 (V1–V3) — Desempenho:** gerar e corrigir exercícios sem atrasos perceptíveis.
-- **RNF08 (V1–V3) — Reprodutibilidade:** guardar dados suficientes para recriar exatamente um exercício gerado e apoiar a investigação de erros e testes.
+- **RNF08 (V1–V3) — Reprodutibilidade:** guardar os dados concretos suficientes para recriar exatamente um exercício gerado e apoiar a investigação de erros e testes. Não é necessário versionar geradores ou implementar reprodução histórica genérica.
 - **RNF09 (V1–V3) — Independência:** as funções principais não deverão depender de backend, serviços de inteligência artificial ou serviços externos.
 - **RNF10 — Responsividade e interação (V1–V3):** desde a V1, considerar diferentes tamanhos de tela e interações por mouse, teclado e toque. Priorizar computadores inicialmente e evitar decisões que impeçam o uso futuro em smartphones e tablets. A otimização completa da experiência móvel poderá evoluir depois da V1.
 
 ## 10. Diretrizes técnicas
 
-A solução deverá atender aos requisitos de distribuição, privacidade, funcionamento offline e compatibilidade definidos na seção 9. O núcleo da aplicação será executado no lado do cliente. Desde a V1, a separação entre regras e interface deverá permitir evoluir o modelo de regras sem reescrever o núcleo; as regras didáticas de apostas entram na V2 e o no-limit na V3.
+A solução deverá atender aos requisitos de distribuição, privacidade, funcionamento offline e compatibilidade definidos na seção 9. O núcleo da aplicação será executado no lado do cliente. Desde a V1, a separação entre regras e interface deverá permitir evoluir a cobertura sem reescrever o núcleo. As regras reais de no-limit serão usadas nas situações suportadas pela V2; a V3 ampliará a cobertura.
 
 As responsabilidades deverão ser separadas em módulos lógicos da aplicação, sem serviços separados na V1:
 
 | Módulo lógico | Responsabilidade |
 |---|---|
-| Poker Engine | Representação de cartas, baralho, mãos e regras. Deve permitir começar pelas regras didáticas da V2 e evoluir para no-limit na V3. |
-| Learning Engine | Geração, correção e seleção de exercícios; preparado para seleção adaptativa futura. |
+| Poker Engine | Representação de cartas, baralho, mãos e regras. Na V2, aplicar regras reais de no-limit às situações suportadas; permitir ampliar a cobertura na V3. |
+| Learning Engine | Geração e correção de exercícios, orientadas aos assuntos selecionados; implementar seleção adaptativa somente na V3. |
 | Simulation Engine | Gerenciamento de estados e situações de jogo, a partir da V2. |
 | Content | Conteúdo didático, glossário e exemplos. |
-| Progress | Registro do progresso e das ocorrências de exercícios necessárias à reprodução; estruturas preparadas para revisão adaptativa futura. |
+| Progress | Registro do progresso e dos dados concretos de exercícios necessários à reprodução; armazenar dados necessários à evolução sem antecipar um subsistema adaptativo. |
 | Interface | Apresentação dos conteúdos, exercícios e simulações. |
 
-O núcleo deverá ser independente da interface. Serviços separados ou uma interface CLI poderão ser considerados depois, sem constituírem requisitos da V1. As escolhas de tecnologia permanecem abertas aos incrementos, desde que atendam aos requisitos deste PRD. Sugestões não obrigatórias: TypeScript; HTML e CSS; Markdown e JSON para conteúdo; localStorage ou IndexedDB para persistência; Vitest para testes automatizados.
+A preparação para evoluções futuras deverá ocorrer por separação de responsabilidades, baixo acoplamento e preservação dos dados necessários. Implementar somente as abstrações usadas pela versão corrente; evoluir ou refatorar quando uma necessidade concreta surgir. Não construir antecipadamente subsistemas genéricos para versões futuras. O núcleo deverá ser independente da interface. Não há serviços separados planejados para V1–V3; após essas versões, essa possibilidade poderá ser reconsiderada se requisitos concretos justificarem. Uma interface CLI também poderá ser considerada futuramente. As escolhas de tecnologia permanecem abertas aos incrementos, desde que atendam aos requisitos deste PRD. Sugestões não obrigatórias: TypeScript; HTML e CSS; Markdown e JSON para conteúdo; localStorage ou IndexedDB para persistência; Vitest para testes automatizados.
 
 ## 11. Versões e evolução do produto
 
@@ -176,7 +176,7 @@ As versões indicam a ordem de entrega das capacidades, não datas de lançament
 
 ### V1 — Fundamentos e progresso básico
 
-- Módulos M01–M05: cartas, combinações, hierarquia, desempates e cartas comunitárias.
+- Módulos M01–M05: cartas, combinações, hierarquia, desempates e cartas comunitárias. Incluir no conteúdo inicial uma visão breve do objetivo do jogo, cartas próprias/comunitárias, fluxo geral de uma mão e formas de vencer; não criar módulo adicional nem simulação.
 - Exercícios objetivos de identificação, ordenação e comparação de mãos, empates e melhor mão entre cinco e sete cartas.
 - Conteúdo em português, termos de poker em inglês acompanhados de equivalentes em português e glossário.
 - Correção automática e feedback explicativo para exercícios objetivos.
@@ -186,20 +186,20 @@ As versões indicam a ordem de entrega das capacidades, não datas de lançament
 - Reprodução exata dos exercícios gerados para investigação e testes.
 - Módulos lógicos preparados para evoluções posteriores; sem serviços separados.
 
-### V2 — Texas Hold’em didático, simulação, probabilidades e estratégia básica
+### V2 — No-Limit Texas Hold’em: simulação guiada, probabilidades e estratégia básica
 
-- Módulos M06–M12 com regras de apostas didáticas simplificadas.
-- Ações, posições, rodadas, potes e simulação guiada de uma mão.
-- Empates e divisão do pote; evitar situações que exijam potes secundários.
+- Módulos M06–M12 com regras reais de No-Limit Texas Hold’em para todas as situações geradas. Restringir a geração a um conjunto de situações válidas que não exijam potes secundários; não modificar as regras para simplificar a implementação.
+- Ações, posições, rodadas, potes e simulação guiada de uma mão, limitados às situações suportadas.
+- Empates e divisão do pote; a geração evita situações que exijam potes secundários, conforme o item anterior.
 - Exercícios básicos de probabilidades e decisões estratégicas, com premissas explícitas.
 - Sessões de treino para os novos assuntos e histórico de sessões.
 - Exportação e importação do progresso para backup e transferência manual.
 
-### V3 — Revisão adaptativa e evolução para no-limit
+### V3 — Revisão adaptativa e ampliação das situações de no-limit
 
 - Recomendações de exercícios e conteúdos com base no desempenho, incluindo revisão espaçada.
 - Estimativa de domínio por assunto e progressão adaptativa.
-- Evolução da engine e da simulação para Texas Hold’em no-limit, com situações que incluam potes secundários.
+- Ampliação da cobertura da engine e da simulação para situações de no-limit adiadas da V2, incluindo potes secundários. As regras de no-limit já são a referência da V2.
 
 ## 12. Evoluções posteriores à V3
 
@@ -228,9 +228,9 @@ Ideias sem versão definida neste PRD:
 
 O sucesso será acompanhado pela evolução do aprendizado, não pela quantidade de partidas vencidas ou fichas acumuladas. Não se estabelecem metas numéricas de desempenho neste PRD.
 
-- **V1:** uma pessoa iniciante consegue reconhecer e classificar mãos, comparar mãos com critérios de desempate, escolher a melhor mão entre até sete cartas e consultar seus acertos e erros por assunto ao longo de sessões.
-- **V2:** a pessoa compreende ações, posições e sequência de uma mão didática de Texas Hold’em e participa de uma simulação guiada; resolve exercícios básicos de probabilidade e decisões conforme as premissas apresentadas.
-- **V3:** a pessoa pode revisar assuntos recomendados com base no próprio histórico e praticar uma simulação que evolui para regras completas de no-limit, incluindo potes secundários.
+- **V1:** uma pessoa iniciante consegue explicar o objetivo e o fluxo geral de uma mão, reconhecer e classificar mãos, comparar mãos com critérios de desempate, escolher a melhor mão entre até sete cartas e consultar seus acertos e erros por assunto ao longo de sessões.
+- **V2:** a pessoa compreende ações, posições e sequência de uma mão de Texas Hold’em seguindo regras de no-limit nas situações suportadas e participa de uma simulação guiada; resolve exercícios básicos de probabilidade e decisões conforme as premissas apresentadas.
+- **V3:** a pessoa pode revisar assuntos recomendados com base no próprio histórico e praticar situações de no-limit que incluem potes secundários e outras situações adiadas da V2.
 
 ## 15. Proposta de valor
 
