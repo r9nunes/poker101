@@ -1,0 +1,113 @@
+# Registro de iterações — Poker101
+
+## I-01 — Núcleo verificável de avaliação de mãos
+
+- **Objetivo:** estabelecer o núcleo verificável de avaliação de mãos da V1.
+- **Situação:** encerrada em 2026-12-01.
+- **Tickets concluídos:** T-001 — Modelo de cartas e avaliação de mãos. Implementação e validação independente de CA1–CA7 concluídas; detalhes e evidências em [`tickets/T-001.md`](tickets/T-001.md).
+- **Tickets incompletos:** nenhum.
+- **Destino de tickets incompletos:** não se aplica.
+- **Bugs bloqueadores adicionados:** nenhum.
+- **Alterações de escopo aprovadas:** nenhuma.
+- **Desvios da prioridade aprovada:** nenhum; T-001 foi o único ticket selecionado.
+- **Decisões relevantes:** especificação de T-001 aprovada pelo Product Owner; validação realizada por agente em contexto independente.
+- **Resultado:** DoD de T-001 satisfeito. Nenhum release ou publicação realizado.
+- **Próximo passo:** planejar a próxima iteração a partir do backlog aberto, respeitando a ordem de prioridade aprovada.
+
+## I-02 — Conteúdo introdutório e glossário V1
+
+- **Objetivo:** preparar o conteúdo introdutório de poker e o glossário V1.
+- **Situação:** encerrada em 2026-12-01.
+- **Tickets concluídos:** T-002 — Conteúdo introdutório e glossário. CA1–CA8 passaram na segunda validação independente; histórico e evidências em [`tickets/T-002.md`](tickets/T-002.md).
+- **Tickets incompletos:** nenhum.
+- **Destino de tickets incompletos:** não se aplica.
+- **Bugs bloqueadores adicionados:** nenhum.
+- **Alterações de escopo aprovadas:** nenhuma.
+- **Desvios da prioridade aprovada:** nenhum; T-002 foi o único ticket selecionado e seguiu a sequência aprovada.
+- **Decisões relevantes:** a especificação foi aprovada pelo Product Owner; o conteúdo esclarece que a WPF mostra royal flush como linha separada, enquanto o Poker101 segue o agrupamento de nove categorias definido em T-001.
+- **Resultado:** DoD de T-002 satisfeito. Nenhum release ou publicação realizado.
+- **Próximo passo:** planejar a próxima iteração a partir do backlog aberto, respeitando a ordem de prioridade aprovada.
+
+## I-03 — Exercícios V1 orientados a assunto e dificuldade
+
+- **Objetivo:** implementar geração de exercícios V1 válidos e reproduzíveis, orientados ao assunto e dificuldade.
+- **Situação:** encerrada em 2026-12-01.
+- **Tickets concluídos:** T-003 — Exercícios V1 orientados a assunto. CA1–CA8 passaram na validação independente, com harness em memória cobrindo 72 ocorrências; evidências em [`tickets/T-003.md`](tickets/T-003.md).
+- **Tickets incompletos:** nenhum.
+- **Destino de tickets incompletos:** não se aplica.
+- **Bugs bloqueadores adicionados:** nenhum.
+- **Alterações de escopo aprovadas:** nenhuma.
+- **Desvios da prioridade aprovada:** nenhum; T-003 foi o único ticket selecionado e seguiu a sequência aprovada.
+- **Decisões relevantes:** o Learning Engine V1 foi implementado separado da Poker Engine; ocorrências guardam os dados concretos e não dependem de seed para reprodução.
+- **Resultado:** DoD de T-003 satisfeito. Nenhum release ou publicação realizado.
+- **Próximo passo:** planejar a próxima iteração a partir do backlog aberto, respeitando a ordem de prioridade aprovada.
+
+## I-04 — Correção objetiva e feedback explicativo
+
+- **Objetivo:** implementar correção objetiva de exercícios V1 com aceitação de respostas equivalentes e feedback explicativo.
+- **Situação:** encerrada em 2026-12-01.
+- **Tickets concluídos:** T-004 — Correção objetiva e feedback explicativo. CA1–CA7 passaram em validação independente; evidências por critério em [`tickets/T-004.md`](tickets/T-004.md).
+- **Tickets incompletos:** nenhum.
+- **Destino de tickets incompletos:** não se aplica.
+- **Bugs bloqueadores adicionados:** nenhum.
+- **Alterações de escopo aprovadas:** nenhuma.
+- **Desvios da prioridade aprovada:** nenhum; T-004 foi o único ticket selecionado e seguiu a ordem aprovada.
+- **Decisões relevantes:** validação Normal feita por agente sem contexto de implementação. Não há suíte/configuração de testes no repositório; verificações planejadas foram executadas em memória com Node v24.15.0, sem persistir artefatos de teste.
+- **Resultado:** DoD de T-004 satisfeito. Nenhum release ou publicação realizado.
+- **Próximo passo:** planejar a próxima iteração a partir do backlog aberto, respeitando a ordem de prioridade aprovada.
+
+## I-05 — Sessões básicas de treino V1
+
+- **Objetivo:** implementar sessões básicas de treino V1 que usem assuntos, quantidade e dificuldade selecionados.
+- **Situação:** encerrada em 2026-12-01.
+- **Tickets concluídos:** T-005 — Configuração de sessões de treino. CA1–CA6 passaram em validação independente; evidências por critério em [`tickets/T-005.md`](tickets/T-005.md).
+- **Tickets incompletos:** nenhum.
+- **Destino de tickets incompletos:** não se aplica.
+- **Bugs bloqueadores adicionados:** nenhum.
+- **Alterações de escopo aprovadas:** nenhuma.
+- **Desvios da prioridade aprovada:** nenhum; T-005 foi o único ticket selecionado e seguiu a ordem aprovada.
+- **Decisões relevantes:** sessões V1 escolhem a cada geração um tópico entre os selecionados, sem balanceamento ou prevenção de repetição prometidos; sessões fixas encerram após N exercícios gerados e sessões contínuas não têm limite implícito. Validação Normal realizada por agente independente com Node v24.15.0; não há suíte de testes/configuração no repositório. A verificação contínua foi amostral (12 chamadas), sem parada automática observada.
+- **Resultado:** DoD de T-005 satisfeito. Nenhum release ou publicação realizado.
+- **Próximo passo:** planejar a próxima iteração a partir do backlog aberto, respeitando a ordem de prioridade aprovada.
+
+## I-06 — Progresso local por assunto
+
+- **Objetivo:** implementar registro, consulta e reinício do progresso por assunto no armazenamento local.
+- **Situação:** encerrada em 2026-12-01.
+- **Tickets concluídos:** T-006 — Progresso local por assunto. CA1–CA7 passaram em validação independente; evidências por critério em [`tickets/T-006.md`](tickets/T-006.md).
+- **Tickets incompletos:** nenhum.
+- **Destino de tickets incompletos:** não se aplica.
+- **Bugs bloqueadores adicionados:** nenhum.
+- **Alterações de escopo aprovadas:** nenhuma.
+- **Desvios da prioridade aprovada:** nenhum; T-006 foi o único ticket selecionado e seguiu a ordem aprovada.
+- **Decisões relevantes:** o storage persiste eventos mínimos versionados com tópico, dificuldade, resultado e timestamp UTC para apoiar futura análise de frequência/recência, sem implementar adaptação. A validação Normal foi feita por agente independente em adaptadores Map, sem acessar localStorage real; o primeiro harness do validador teve assertion incorreta em um cenário de setItem, corrigida e repetida com sucesso. Não há suíte/configuração de testes no repositório.
+- **Resultado:** DoD de T-006 satisfeito. Nenhum release ou publicação realizado.
+- **Próximo passo:** planejar a próxima iteração a partir do backlog aberto, respeitando a ordem de prioridade aprovada.
+
+## I-07 — Percurso recomendado com início livre
+
+- **Objetivo:** implementar o percurso recomendado da V1 e permitir qualquer módulo disponível como ponto inicial.
+- **Situação:** encerrada em 2026-12-01.
+- **Tickets concluídos:** T-007 — Percurso recomendado com início livre. CA1–CA3 passaram em validação independente; evidências por critério em [`tickets/T-007.md`](tickets/T-007.md).
+- **Tickets incompletos:** nenhum.
+- **Destino de tickets incompletos:** não se aplica.
+- **Bugs bloqueadores adicionados:** nenhum.
+- **Alterações de escopo aprovadas:** nenhuma.
+- **Desvios da prioridade aprovada:** nenhum; T-007 foi o único ticket selecionado e seguiu a ordem aprovada.
+- **Decisões relevantes:** percurso V1 lista M01–M05; introdução agrega a M01, sem criar M00. Títulos visíveis seguem os cabeçalhos do conteúdo para M04/M05, mais específicos que os rótulos resumidos do PRD. A UI permanece para T-008. Validação por agente independente; não há suíte/configuração de testes no repositório.
+- **Resultado:** DoD de T-007 satisfeito. Nenhum release ou publicação realizado.
+- **Próximo passo:** planejar a próxima iteração a partir do backlog aberto, respeitando a ordem de prioridade aprovada.
+
+## I-08 — Aplicação local offline e responsiva
+
+- **Objetivo:** integrar conteúdos, exercícios, sessões, progresso e percurso em uma aplicação client-side estática, offline no servidor local e responsiva.
+- **Situação:** encerrada em 2026-12-01.
+- **Tickets concluídos:** T-008 — Execução local offline e interface responsiva. CA1–CA6 passaram em validação independente; evidências por critério em [`tickets/T-008.md`](tickets/T-008.md).
+- **Tickets incompletos:** nenhum.
+- **Destino de tickets incompletos:** não se aplica.
+- **Bugs bloqueadores adicionados:** nenhum.
+- **Alterações de escopo aprovadas:** nenhuma.
+- **Desvios da prioridade aprovada:** nenhum; T-008 foi o único ticket selecionado e seguiu a ordem aprovada.
+- **Decisões relevantes:** aplicação nativa estática sem build/dependências, servida por HTTP local simples; conteúdo, Learning Engine e progresso permanecem modulares. Validação Normal independente via Playwright headless em portas loopback temporárias; estado local de teste isolado e limpo. Offline foi verificado bloqueando requests externos no navegador, não desligando a rede do sistema. CUA/browser nativo e suíte automatizada do projeto não estavam disponíveis.
+- **Resultado:** DoD de T-008 satisfeito. Nenhum release ou publicação realizado.
+- **Próximo passo:** revisar o projeto e decidir próximos incrementos; todos os tickets V1 do backlog inicial T-001–T-008 estão concluídos.

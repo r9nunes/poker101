@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#12332b">
+    <meta name="description" content="Aprenda poker com conteúdo e exercícios gratuitos que funcionam localmente.">
+    <title>Poker101 — Aprenda poker passo a passo</title>
+    <link rel="stylesheet" href="./src/app.css">
+    <script type="module" src="./src/app.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Pular para o conteúdo</a>
+    <header class="site-header">
+      <a class="brand" href="./" aria-label="Poker101, início">
+        <span class="brand-mark" aria-hidden="true">♠</span>
+        <span><strong>Poker101</strong><small>Aprenda no seu ritmo</small></span>
+      </a>
+      <nav class="main-nav" aria-label="Navegação principal">
+        <button type="button" data-view-button="learn" aria-pressed="true">Aprender</button>
+        <button type="button" data-view-button="train" aria-pressed="false">Treinar</button>
+        <button type="button" data-view-button="progress" aria-pressed="false">Progresso</button>
+      </nav>
+    </header>
+
+    <main id="main-content">
+      <section id="learn-view" class="app-view" aria-labelledby="learn-title">
+        <div class="page-heading">
+          <p class="eyebrow">Percurso recomendado · V1</p>
+          <h1 id="learn-title" tabindex="-1">Aprenda os fundamentos</h1>
+          <p>Há uma sequência sugerida, mas você pode começar por qualquer assunto.</p>
+        </div>
+        <div class="learning-layout">
+          <aside class="path-panel" aria-label="Módulos de aprendizagem">
+            <ol id="path-list" class="path-list"></ol>
+          </aside>
+          <article id="module-panel" class="content-panel" aria-live="polite">
+            <p class="loading-message">Carregando conteúdo…</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="train-view" class="app-view" aria-labelledby="train-title" hidden>
+        <div class="page-heading">
+          <p class="eyebrow">Prática guiada · V1</p>
+          <h1 id="train-title" tabindex="-1">Treine o que aprendeu</h1>
+          <p>Escolha os assuntos e a dificuldade. Você pode fazer uma quantidade definida ou continuar enquanto quiser.</p>
+        </div>
+        <form id="session-config" class="panel session-config">
+          <fieldset>
+            <legend>Assuntos</legend>
+            <div id="topic-options" class="topic-options"></div>
+          </fieldset>
+          <div class="config-row">
+            <label for="difficulty-select">Dificuldade</label>
+            <select id="difficulty-select" name="difficulty"></select>
+          </div>
+          <div class="config-row config-row-mode">
+            <label for="mode-select">Modo da sessão</label>
+            <select id="mode-select" name="mode">
+              <option value="fixed">Quantidade definida</option>
+              <option value="continuous">Contínua</option>
+            </select>
+          </div>
+          <div class="config-row" id="count-row">
+            <label for="count-input">Número de exercícios</label>
+            <input id="count-input" name="count" type="number" min="1" step="1" value="10" inputmode="numeric">
+          </div>
+          <button class="button button-primary" type="submit">Começar sessão</button>
+          <p id="session-message" class="message" role="status"></p>
+        </form>
+
+        <section id="exercise-panel" class="panel exercise-panel" aria-labelledby="exercise-prompt" hidden>
+          <div class="exercise-meta">
+            <span id="exercise-topic" class="tag"></span>
+            <span id="exercise-count" class="muted"></span>
+          </div>
+          <h2 id="exercise-prompt"></h2>
+          <form id="answer-form">
+            <div id="answer-options" class="answer-options"></div>
+            <div class="button-row">
+              <button id="submit-answer" class="button button-primary" type="submit">Conferir resposta</button>
+              <button id="next-exercise" class="button button-secondary" type="button" hidden>Próximo exercício</button>
+              <button id="end-session" class="button button-quiet" type="button">Encerrar sessão</button>
+            </div>
+          </form>
+          <div id="answer-feedback" class="feedback" role="status" aria-live="polite" hidden></div>
+        </section>
+      </section>
+
+      <section id="progress-view" class="app-view" aria-labelledby="progress-title" hidden>
+        <div class="page-heading">
+          <p class="eyebrow">Armazenado neste navegador</p>
+          <h1 id="progress-title" tabindex="-1">Seu progresso</h1>
+          <p>Veja suas tentativas por assunto. Seus dados ficam neste navegador e não são enviados a nenhum serviço.</p>
+        </div>
+        <section class="panel progress-panel" aria-labelledby="progress-summary-title">
+          <div class="section-heading">
+            <div>
+              <h2 id="progress-summary-title">Resumo por assunto</h2>
+              <p class="muted">Acertos e erros das sessões registradas.</p>
+            </div>
+            <button id="reset-progress" class="button button-danger" type="button">Reiniciar progresso</button>
+          </div>
+          <div id="progress-list" class="progress-list" aria-live="polite"></div>
+          <p id="progress-message" class="message" role="status"></p>
+        </section>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>Poker101 · Conteúdo e exercícios V1. Sem apostas ou dinheiro real.</p>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,30 @@
+# Requisitos — Poker101
+
+Fonte: [`docs/PRD.md`](../docs/PRD.md), revisado após a revisão complementar registrada em [`docs/PRD-REVIEW.md`](../docs/PRD-REVIEW.md).
+
+## Requisitos da V1
+
+- **R-01 — Conteúdo introdutório:** conteúdo em português sobre objetivo do jogo, cartas próprias e comunitárias, fluxo geral de uma mão e formas de vencer, integrado aos módulos existentes; incluir glossário com termos usuais em inglês e equivalentes em português.
+- **R-02 — Cartas e avaliação de mãos:** representar baralho e cartas; classificar mãos de cinco cartas; comparar mãos, aplicar desempates e determinar as cinco melhores cartas entre cinco e sete disponíveis, reconhecendo empates e respostas equivalentes.
+- **R-03 — Exercícios objetivos:** gerar exercícios válidos orientados ao assunto/habilidade escolhido; registrar os dados concretos de cada ocorrência para reprodução.
+- **R-04 — Correção e feedback:** corrigir exercícios objetivos, aceitar respostas equivalentes válidas e explicar resultado e critérios.
+- **R-05 — Sessões de treino:** selecionar assuntos, quantidade e dificuldade; permitir sessão contínua ou com quantidade definida.
+- **R-06 — Progresso local:** registrar exercícios, acertos e erros por assunto entre sessões; permitir consultar e reiniciar o progresso; preservar dados em atualizações enquanto permanecerem disponíveis no mesmo navegador/contexto de armazenamento.
+- **R-07 — Execução e interface:** aplicação client-side, estática e sem dependências externas para suas funções principais; uso offline na execução por servidor local simples; compatibilidade com navegadores modernos e responsividade desde a V1, com computadores priorizados.
+- **R-08 — Percurso de aprendizagem:** sugerir uma sequência de assuntos, permitindo que a pessoa comece por outro assunto disponível.
+
+## Requisitos de versões posteriores
+
+- **V2:** simulação guiada com regras reais de No-Limit Texas Hold’em para um conjunto restrito de situações válidas; exercícios de probabilidades e estratégia com premissas explícitas; exportação e importação do progresso.
+- **V3:** revisão adaptativa e ampliação da cobertura de No-Limit, incluindo situações com potes secundários; suporte offline opcional na versão hospedada.
+- **Após V3:** partidas completas contra jogadores simulados, análise de decisões, outros formatos de poker, CLI e internacionalização, conforme prioridade futura.
+
+## Definition of Done (DoD) — aprovado
+
+1. Todos os critérios de aceitação do ticket têm evidência registrada ou uma dispensa explícita do Product Owner.
+2. Verificações/testes relevantes definidos para o ticket foram executados; falhas existentes ou não aplicáveis ficam registradas, sem ocultação.
+3. Artefatos afetados e documentação pertinente foram atualizados.
+4. O ticket não amplia nem altera o escopo aprovado sem decisão do Product Owner.
+5. O estado e as evidências do ticket/backlog refletem o resultado entregue.
+
+Aprovado pelo Product Owner em 2026-12-01.
