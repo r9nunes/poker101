@@ -1,6 +1,6 @@
-# Poker Engine — núcleo de mãos (V1)
+# Poker Engine — núcleo de mãos e No-Limit
 
-Este módulo não depende da interface nem de bibliotecas externas. Cartas e baralho ficam em `cards.js`; classificação e comparação ficam em `hand-evaluator.js`. O ponto de entrada é `index.js`.
+Este módulo não depende da interface nem de bibliotecas externas. Cartas e baralho ficam em `cards.js`; classificação e comparação ficam em `hand-evaluator.js`; estados e ações de No-Limit ficam em `no-limit.js`. O ponto de entrada é `index.js`.
 
 ## Modelo de carta
 
@@ -13,6 +13,10 @@ Uma carta é `{ rank, suit }`. Valores são números de 2 a 14 (11 = valete, 12 
 - `evaluateBestHand(cards)` encontra a melhor seleção de cinco cartas entre cinco e sete.
 - `compareHands(left, right)` devolve `1` se a esquerda vence, `-1` se a direita vence e `0` em caso de empate.
 - `compareEvaluations(left, right)` compara resultados já avaliados com a mesma convenção de sinal.
+- `createHand({ players, buttonSeat, smallBlind, bigBlind, deck })` cria um estado imutável, posta os blinds e distribui duas cartas privadas. O `deck` é ordenado do topo para o fundo; pode ser injetado para reprodutibilidade. Se as cartas privadas forem informadas nos jogadores, o deck deve conter somente as cartas restantes.
+- `legalActions(state)` lista os nomes de ações disponíveis ao próximo jogador. Para `bet` e `raise`, passe `toAmount` como o total que a pessoa pretende ter contribuído na rodada, não como valor adicional.
+- `applyAction(state, playerId, action, options)` aplica `fold`, `check`, `call`, `bet`, `raise` ou `all-in` e retorna um novo estado. Comando fora de turno ou ilegal lança erro sem alterar o estado anterior.
+- `resolveShowdown(state)` avalia as mãos, encontra vencedores e devolve pagamentos; fichas ímpares vão à primeira pessoa empatada à esquerda do botão. Vitória por desistência já retorna o pagamento no resultado do estado. Um estado que precise de pote secundário retorna `unsupported` e não é liquidado.
 
 Os resultados incluem `category`, `label`, `tiebreak` e as cinco cartas selecionadas. Em empates, a seleção devolvida pode variar, mas `category` e `tiebreak` são iguais. Entradas com quantidade inválida, carta malformada ou carta física repetida lançam erro.
 
@@ -26,6 +30,4 @@ const hand = [
 const result = evaluateBestHand(hand); // category: "straight-flush", tiebreak: [14]
 ```
 
-## Evolução prevista
-
-O código cobre somente o domínio de cartas e a força de mãos, escopo de T-001/V1. Na V2, regras de No-Limit devem ser acrescentadas como responsabilidades próprias do Poker Engine, consumindo este modelo de cartas e comparações. Apostas, potes, jogadores, estados de rodada e simulação não devem ser embutidos no avaliador de mãos. Esta nota é uma fronteira de módulo, não uma implementação antecipada dessas regras.
+O motor de apostas permanece separado do avaliador de mãos. Os estados que exigem pote secundário não são suportados nesta entrega; nenhuma ficha é silenciosamente liquidada como pote único.

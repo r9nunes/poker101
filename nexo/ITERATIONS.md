@@ -1,5 +1,24 @@
 # Registro de iterações — Poker101
 
+## I-11 — Motor de regras e estado de No-Limit V2
+
+- **Objetivo:** especificar e implementar o modelo de estado e as regras de No-Limit necessárias às situações V2 válidas sem potes secundários.
+- **Situação:** encerrada em 2026-12-01.
+- **Ticket selecionado:** T-017 — prioridade 17, nível complexo.
+- **Justificativa de escopo:** primeiro ticket na sequência V2 aprovada; isolado por envolver o núcleo de domínio e exigir especificação complexa aprovada antes do código.
+- **Implementação:** novo módulo puro `src/poker/no-limit.js`, exportado por `src/poker/index.js`; API e limites documentados em `src/poker/README.md`. Inclui estado imutável, posições/blinds, ações legais, reabertura após aumentos curtos cumulativos, progressão/runout, showdown, empate, ficha ímpar, devolução de aposta não igualada e bloqueio explícito de situações com side pot.
+- **Validação:** primeira revisão independente encontrou falhas em ações legais, identificação de side pot e imutabilidade. Corrigidas antes do fechamento. Revisão independente final avaliou CA1–CA7 como aprovados; testes e inspeção sem contexto de implementação.
+- **Verificações:** `node --test` passou com 29 testes e 0 falhas; `node --check src/poker/no-limit.js` passou; `git diff --check` passou.
+- **Tickets concluídos:** T-017; todos os critérios CA1–CA7 passaram, com evidências em [`tickets/T-017.md`](tickets/T-017.md).
+- **Tickets incompletos:** nenhum.
+- **Destino dos incompletos:** não se aplica.
+- **Bugs bloqueadores adicionados:** nenhum.
+- **Alterações de escopo aprovadas:** nenhuma.
+- **Desvios da prioridade:** nenhum; T-017 foi o primeiro ticket da sequência V2 aprovada.
+- **Decisões e aceitação:** Product Owner aprovou a especificação complexa e autorizou execução autônoma até o fechamento em 2026-12-01. Validação independente final passou em CA1–CA7; sem publicação ou release.
+- **Resultado:** DoD satisfeito para T-017. Nenhum release ou publicação realizado.
+- **Próximo passo:** planejar I-12 seguindo T-018, próximo ticket da prioridade V2 aprovada.
+
 ## I-10 — Pendências V1 pós primeira execução
 
 - **Objetivo:** resolver as pendências V1 aprovadas após a primeira execução, na ordem T-013–T-016.

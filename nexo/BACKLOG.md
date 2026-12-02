@@ -1,6 +1,6 @@
 # Backlog — Poker101
 
-Os tickets abaixo derivam de requisitos V1 já registrados em `nexo/REQUIREMENTS.md`. Em 2026-12-01, o Product Owner definiu a prioridade sequencial T-001, T-002, ... T-008. Todos os tickets V1 iniciais T-001–T-008 foram concluídos nas I-01–I-08.
+Os tickets abaixo derivam de requisitos registrados em `nexo/REQUIREMENTS.md`. Em 2026-12-01, o Product Owner definiu a prioridade sequencial T-001, T-002, ... T-008; os tickets iniciais foram concluídos nas I-01–I-08.
 
 ## Prioridade aprovada
 
@@ -36,4 +36,22 @@ Em 2026-12-01, o Product Owner aprovou a ordem T-013, T-014, T-015 e T-016, segu
 
 ## Nota de priorização
 
-A ordem sequencial inicial foi definida pelo Product Owner. As iterações I-01 a I-08 incluíram somente o ticket de prioridade correspondente e foram encerradas. Para I-09, o Product Owner autorizou os quatro tickets novos e a sequência 9–12. Para I-10, autorizou T-013–T-016 na sequência 13–16; todos foram concluídos. Os requisitos V2 ainda precisam ser decompostos em tickets antes do próximo planejamento.
+A ordem sequencial inicial foi definida pelo Product Owner. As iterações I-01 a I-08 incluíram somente o ticket de prioridade correspondente e foram encerradas. Para I-09, o Product Owner autorizou os quatro tickets novos e a sequência 9–12. Para I-10, autorizou T-013–T-016 na sequência 13–16; todos foram concluídos. Os requisitos V2 foram decompostos em T-017–T-025; prioridade e seleção para iteração ficam pendentes.
+
+## Prioridade aprovada para V2
+
+Em 2026-12-01, o Product Owner aprovou a sequência T-017–T-025 e autorizou iniciar por T-017. A ordem considera dependências de entrega. I-11 concluiu apenas T-017, por ser complexo e exigir aprovação de especificação antes da implementação.
+
+| Prioridade | Ticket | Resumo | Situação | Dependências |
+|---|---|---|---|---|
+| 17 | [T-017](tickets/T-017.md) | Motor de regras e estado de No-Limit para situações suportadas | Concluído I-11 | — |
+| 18 | [T-018](tickets/T-018.md) | Conteúdo e consulta rápida de ações, rodadas, posições e apostas | A priorizar | — |
+| 19 | [T-019](tickets/T-019.md) | Simulação guiada de uma mão válida de No-Limit | A priorizar | T-017, T-018 |
+| 20 | [T-020](tickets/T-020.md) | Cálculos de probabilidades de poker com premissas explícitas | A priorizar | T-001 concluído |
+| 21 | [T-021](tickets/T-021.md) | Conteúdo e exercícios de probabilidades M10 | A priorizar | T-020 |
+| 22 | [T-022](tickets/T-022.md) | Conteúdo e exercícios de estratégia básica M11 | A priorizar | T-017, T-018 |
+| 23 | [T-023](tickets/T-023.md) | Sessões V2 e histórico de desempenho | A priorizar | T-019, T-021, T-022 |
+| 24 | [T-024](tickets/T-024.md) | Exportar progresso local | A priorizar | — |
+| 25 | [T-025](tickets/T-025.md) | Importar backup de progresso com validação | A priorizar | T-024 |
+
+**Pontos a resolver nas especificações:** T-020 registra se equity começa com mão conhecida ou inclui ranges. T-025 registra como combinar/restaurar arquivo importado quando já existe progresso local. Nenhuma dessas decisões foi presumida.
