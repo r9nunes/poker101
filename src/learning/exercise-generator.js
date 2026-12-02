@@ -1,4 +1,6 @@
 import { card, validateCards } from "../poker/cards.js";
+import { applyAction, createHand, legalActions } from "../poker/no-limit.js";
+import { calculatePotOdds } from "../poker/probabilities.js";
 import {
   HAND_CATEGORIES,
   compareEvaluations,
@@ -26,6 +28,8 @@ const TOPIC_DEFINITIONS = Object.freeze([
   Object.freeze({ id: "order-categories", label: "Ordenar categorias", difficulties: EXERCISE_DIFFICULTIES }),
   Object.freeze({ id: "compare-hands", label: "Comparar mãos", difficulties: EXERCISE_DIFFICULTIES }),
   Object.freeze({ id: "best-five", label: "Escolher as melhores cinco cartas", difficulties: EXERCISE_DIFFICULTIES }),
+  Object.freeze({ id: "strategy-decision", label: "Decisões pré-flop", difficulties: EXERCISE_DIFFICULTIES }),
+  Object.freeze({ id: "probabilities", label: "Probabilidades e pot odds", difficulties: EXERCISE_DIFFICULTIES }),
 ]);
 
 export const CATEGORIES_BY_DIFFICULTY = Object.freeze({
@@ -117,8 +121,38 @@ export function generateExercise({ topic, difficulty, category, random = Math.ra
     "order-categories": buildOrderingExercise,
     "compare-hands": buildComparisonExercise,
     "best-five": buildBestFiveExercise,
+    "strategy-decision": buildStrategyExercise,
+    probabilities: buildProbabilityExercise,
   };
   return deepFreeze(builders[topic](difficulty, random));
+}
+
+function buildProbabilityExercise(difficulty,random){
+  const samples=[[10,20],[20,50],[15,45]];const [callAmount,pot]=samples[Math.floor(nextRandom(random)*samples.length)];
+  const result=calculatePotOdds({callAmount,pot});const pct=Math.round(result.breakEvenEquity*1000)/10;
+  return {topic:"probabilities",difficulty,type:"probabilities",prompt:`O pote tem ${pot} fichas antes da sua decisão e pagar custa ${callAmount}. Qual é a equity de equilíbrio aproximada, sem considerar empates, rake ou apostas futuras?`,scenario:{pot,callAmount,assumption:result.definition},options:[],answerKey:{percentage:pct}};
+}
+
+function buildStrategyExercise(difficulty, random) {
+  const templates = [
+    { position: "UTG", hero: [[7,"clubs"],[2,"diamonds"]], faced: 0, recommendation: "fold", rationale:"7-2 de naipes diferentes é uma mão inicial muito fraca; desistir evita investir numa situação desfavorável." ,context: "Todos antes de você desistiram." },
+    { position: "BTN", hero: [[14,"spades"],[13,"spades"]], faced: 0, recommendation: "raise", rationale:"A-K do mesmo naipe é uma mão premium e, com todos desistindo até o botão, aumentar é a recomendação didática deste exemplo.",context: "Todos antes de você desistiram." },
+    { position: "BB", hero: [[14,"hearts"],[12,"hearts"]], faced: 2, recommendation: "call", rationale:"A-Q do mesmo naipe é uma mão forte para defender contra esta abertura pequena; pagar completa 2 fichas.",context: "O botão abriu para 4 fichas; o small blind desistiu." },
+  ];
+  const t = templates[Math.floor(nextRandom(random) * templates.length)];
+  const used = new Set(t.hero.map(([rank,suit]) => `${rank}:${suit}`));
+  const deck = shuffle(Array.from({length:52},(_,i)=>card(Math.floor(i/4)+2,["clubs","diamonds","hearts","spades"][i%4])).filter(c=>!used.has(cardKey(c))), random);
+  const hero = t.position === "UTG" ? 3 : t.position === "BTN" ? 0 : 2;
+  const players = Array.from({length:6},(_,seat)=>({id:`p${seat}`,seat,stack:200,holeCards: seat===hero ? makeCards(t.hero) : [deck.pop(),deck.pop()]}));
+  let state = createHand({players,buttonSeat:0,smallBlind:1,bigBlind:2,deck});
+  if (t.position === "BTN") for (const id of ["p3","p4","p5"]) state = applyAction(state,id,"fold");
+  if (t.position === "BB") {
+    for (const id of ["p3","p4","p5"]) state = applyAction(state,id,"fold");
+    state = applyAction(state,"p0","raise",{toAmount:4});
+    state = applyAction(state,"p1","fold");
+  }
+  const actions = legalActions(state, state.nextActorId);
+  return {topic:"strategy-decision",difficulty,type:"strategy-decision",prompt:"Qual ação você recomenda nesta situação? A recomendação é didática e depende das premissas descritas.",scenario:{position:t.position,cards:makeCards(t.hero),stack:200,bigBlinds:100,tableStacks:state.players.map(p=>({seat:p.seat,stack:p.stack})),tableSize:6,blinds:"1/2",ante:0,pot:state.pot,currentBet:state.currentBet,amountToCall:Math.max(0,state.currentBet-state.players.find(p=>p.id===state.nextActorId).roundBet),context:t.context,actions,rationale:t.rationale},options:["fold","check","call","bet","raise","all-in"],answerKey:{action:t.recommendation,rationale:t.rationale}};
 }
 
 function buildCategoryExercise(difficulty, random, selectedCategory) {

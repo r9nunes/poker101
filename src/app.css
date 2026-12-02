@@ -131,13 +131,36 @@ legend, .config-row label { margin-bottom: .45rem; font-weight: 750; }
 .progress-item strong { display: block; }
 .progress-item small { color: var(--muted); }
 .progress-counts { text-align: right; white-space: nowrap; }
+.backup-import { display: grid; gap: .65rem; margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--line); }
+.backup-import h2 { margin: 0; font-size: 1.1rem; }
+.backup-import input[type="file"] { max-width: 100%; }
+.import-review { display: grid; gap: .75rem; padding: 1rem; border: 1px solid var(--line); border-radius: .75rem; background: #fbfcfb; }
+.import-review[hidden] { display: none; }
+.import-review fieldset { margin: 0; }
+.import-review p { margin: 0; }
+.simulation-panel { display: grid; gap: 1rem; }
+.simulation-status { margin: 0; color: var(--green-dark); font-weight: 800; }
+.simulation-players { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
+.simulation-player { min-width: 0; border: 1px solid var(--line); border-radius: .75rem; padding: .8rem; background: #fbfcfb; }
+.simulation-player.is-learner { border-color: #a9c7b9; background: #f1f8f4; }
+.simulation-player h2, .simulation-history h2 { margin: 0 0 .35rem; font-size: 1rem; }
+.simulation-player p { margin: .25rem 0 .55rem; color: var(--muted); font-size: .9rem; }
+.simulation-table { display: grid; justify-items: center; gap: .5rem; border: 1px solid #a9c7b9; border-radius: 1rem; padding: 1rem; background: var(--mint); }
+.simulation-pot { margin: 0; font-weight: 800; }
+.simulation-cards { display: flex; flex-wrap: wrap; justify-content: center; gap: .35rem; min-height: 2.75rem; }
+.simulation-actions { display: flex; flex-wrap: wrap; align-items: end; gap: .55rem; }
+.simulation-action { display: flex; align-items: end; gap: .35rem; }
+.simulation-action input { width: 7rem; min-height: 2.75rem; border: 1px solid #aebdb5; border-radius: .6rem; padding: .45rem .6rem; }
+.simulation-history { border-top: 1px solid var(--line); padding-top: .8rem; }
+.simulation-history ol { margin: .35rem 0 0; padding-left: 1.4rem; }
+.simulation-history li { margin: .2rem 0; }
 .site-footer { border-top: 1px solid var(--line); padding: 1rem; color: var(--muted); text-align: center; font-size: .85rem; }
 .site-footer p { margin: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: .25rem .5rem; }
 
 @media (max-width: 700px) {
   .site-header { flex-direction: column; align-items: stretch; padding: .7rem 1rem; }
   .brand { justify-content: center; }
-  .main-nav { display: grid; grid-template-columns: repeat(3, 1fr); }
+  .main-nav { display: grid; grid-template-columns: repeat(4, 1fr); }
   .main-nav button { padding-inline: .35rem; }
   main { width: min(100% - 1rem, 600px); padding-top: 1.4rem; }
   .learning-layout { grid-template-columns: minmax(0, 1fr); }
@@ -151,6 +174,9 @@ legend, .config-row label { margin-bottom: .45rem; font-weight: 750; }
   .content-panel { min-height: 15rem; }
   .config-row { grid-template-columns: minmax(0, 1fr); gap: .3rem; }
   .section-heading { align-items: flex-start; flex-direction: column; }
+  .simulation-players { grid-template-columns: minmax(0, 1fr); }
+  .simulation-action { flex: 1 1 100%; }
+  .simulation-action input { flex: 1; width: auto; }
 }
 
 @media (max-width: 390px) {

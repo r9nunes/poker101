@@ -53,9 +53,58 @@ const RECOMMENDED_PATH = Object.freeze([
     available: true,
     canStartAt: true,
   }),
+  Object.freeze({
+    id: "m06",
+    title: "Ações no No-Limit",
+    order: 7,
+    contentPath: "content/v2/modules/m06-actions.md",
+    available: true,
+    canStartAt: true,
+  }),
+  Object.freeze({
+    id: "m07",
+    title: "Rodadas de uma mão",
+    order: 8,
+    contentPath: "content/v2/modules/m07-rounds.md",
+    available: true,
+    canStartAt: true,
+  }),
+  Object.freeze({
+    id: "m08",
+    title: "Posições e ordem de ação",
+    order: 9,
+    contentPath: "content/v2/modules/m08-positions.md",
+    available: true,
+    canStartAt: true,
+  }),
+  Object.freeze({
+    id: "m09",
+    title: "Apostas, fichas e potes",
+    order: 10,
+    contentPath: "content/v2/modules/m09-betting.md",
+    available: true,
+    canStartAt: true,
+  }),
+  Object.freeze({
+    id: "m10",
+    title: "Probabilidades no pôquer",
+    order: 11,
+    contentPath: "content/v2/modules/m10-probabilities.md",
+    available: true,
+    canStartAt: true,
+  }),
+  Object.freeze({
+    id: "m11",
+    title: "Primeiras decisões pré-flop",
+    order: 12,
+    contentPath: "content/v2/modules/m11-strategy-basics.md",
+    practiceTopic: "strategy-decision",
+    available: true,
+    canStartAt: true,
+  }),
 ]);
 
-/** Return the V1 learning path, optionally starting from any available module. */
+/** Return the available learning path, optionally starting from any available module. */
 export function getRecommendedLearningPath({ startAt } = {}) {
   if (startAt === undefined) return RECOMMENDED_PATH;
   const startIndex = RECOMMENDED_PATH.findIndex(({ id }) => id === startAt);

@@ -72,13 +72,26 @@ export function gradeExercise(exercise, response) {
         ? `Correto. Essas cinco cartas formam a melhor mão possível: ${desc}. A ordem das cartas não altera a mão.`
         : `A seleção correta forma ${desc}. Escolha cinco cartas do cenário; entre elas, esta mão tem a maior força.`);
     }
+    case "strategy-decision": {
+      const action = exercise.answerKey.action;
+      const legal = exercise.scenario.actions.includes(response?.action);
+      const isCorrect = response?.action === action;
+      const state = !legal ? "Essa ação não é legal nesta situação." : isCorrect ? "Essa ação é legal e corresponde à recomendação didática." : "Essa ação é legal, mas não é a recomendação didática deste exemplo.";
+      const legalText=exercise.scenario.actions.join(", ");
+      return result(isCorrect,{action},`${state} Ações legais: ${legalText}. ${exercise.answerKey.rationale} A recomendação considera apenas as premissas informadas; outras estratégias podem variar.`);
+    }
+    case "probabilities": {
+      const submitted=Number(response?.percentage);const expected=exercise.answerKey.percentage;
+      const isCorrect=Number.isFinite(submitted)&&Math.abs(submitted-expected)<=0.1;
+      return result(isCorrect,{percentage:expected},isCorrect?`Correto. O ponto de equilíbrio é ${expected}%. ${exercise.scenario.assumption}`:`O valor aproximado é ${expected}%. ${exercise.scenario.assumption}`);
+    }
     default: throw new RangeError(`Unsupported exercise type: ${exercise.type}`);
   }
 }
 
 function assertExercise(exercise) {
   if (!exercise || typeof exercise !== "object") throw new TypeError("Malformed exercise occurrence.");
-  if (!["identify-category", "order-categories", "compare-hands", "best-five"].includes(exercise.type)) {
+  if (!["identify-category", "order-categories", "compare-hands", "best-five", "strategy-decision", "probabilities"].includes(exercise.type)) {
     throw new RangeError(`Unsupported exercise type: ${exercise.type}`);
   }
   if (!exercise.answerKey || !exercise.scenario) throw new TypeError("Malformed exercise occurrence.");
@@ -93,9 +106,14 @@ function assertExercise(exercise) {
       const { board, players } = exercise.scenario;
       validateCards([...board, ...players.playerA, ...players.playerB], { min: 9, max: 9 });
       if (!["playerA", "playerB", "tie"].includes(key.outcome)) throw new Error();
-    } else {
+    } else if (exercise.type === "best-five") {
       validateCards(exercise.scenario.cards, { min: 5, max: 7 });
       if (!HAND_CATEGORIES.includes(key.category) || !Array.isArray(key.tiebreak) || !key.tiebreak.every(Number.isInteger)) throw new Error();
+    } else if(exercise.type==="strategy-decision") {
+      validateCards(exercise.scenario.cards,{min:2,max:2});
+      if(!["fold","check","call","bet","raise","all-in"].includes(key.action)||!Array.isArray(exercise.scenario.actions)||!exercise.scenario.actions.includes(key.action)||typeof key.rationale!=="string") throw new Error();
+    } else {
+      if(!Number.isFinite(key.percentage)||!Number.isInteger(exercise.scenario.callAmount)||!Number.isInteger(exercise.scenario.pot))throw new Error();
     }
   } catch (error) {
     if (error instanceof RangeError && error.message.startsWith("Unsupported exercise type")) throw error;

@@ -19,6 +19,7 @@
       <nav class="main-nav" aria-label="Navegação principal">
         <button type="button" data-view-button="learn" aria-pressed="true">Aprender</button>
         <button type="button" data-view-button="train" aria-pressed="false">Treinar</button>
+        <button type="button" data-view-button="simulate" aria-pressed="false">Simular</button>
         <button type="button" data-view-button="progress" aria-pressed="false">Progresso</button>
       </nav>
     </header>
@@ -47,6 +48,10 @@
           <p>Escolha os assuntos e a dificuldade. Você pode fazer uma quantidade definida ou continuar enquanto quiser.</p>
         </div>
         <form id="session-config" class="panel session-config">
+          <div class="config-row">
+            <label for="practice-format">Formato da prática</label>
+            <select id="practice-format" name="format"><option value="exercise">Exercícios</option><option value="simulation">Simulação guiada</option></select>
+          </div>
           <fieldset>
             <legend>Assuntos</legend>
             <div id="topic-options" class="topic-options"></div>
@@ -89,6 +94,29 @@
         </section>
       </section>
 
+      <section id="simulate-view" class="app-view" aria-labelledby="simulate-title" hidden>
+        <div class="page-heading">
+          <p class="eyebrow">Prática de regras · V2</p>
+          <h1 id="simulate-title" tabindex="-1">Simule uma mão</h1>
+          <p>Você joga no botão e no blind pequeno. O oponente didático sempre passa quando pode e paga quando precisa; ele não usa estratégia. Cada jogador começa com 100 fichas virtuais. Sem apostas ou dinheiro real.</p>
+        </div>
+        <section class="panel simulation-panel" aria-label="Mesa de poker">
+          <p id="simulation-status" class="simulation-status" role="status" aria-live="polite"></p>
+          <div id="simulation-players" class="simulation-players"></div>
+          <div class="simulation-table">
+            <p id="simulation-pot" class="simulation-pot"></p>
+            <div id="simulation-board" class="simulation-cards" aria-label="Cartas comunitárias"></div>
+          </div>
+          <div id="simulation-actions" class="simulation-actions" aria-label="Ações disponíveis"></div>
+          <div id="simulation-feedback" class="feedback" role="status" aria-live="polite"></div>
+          <section class="simulation-history" aria-labelledby="simulation-history-title">
+            <h2 id="simulation-history-title">Ações desta mão</h2>
+            <ol id="simulation-history"></ol>
+          </section>
+          <button id="new-guided-hand" class="button button-secondary" type="button">Nova mão</button>
+        </section>
+      </section>
+
       <section id="progress-view" class="app-view" aria-labelledby="progress-title" hidden>
         <div class="page-heading">
           <p class="eyebrow">Armazenado neste navegador</p>
@@ -104,6 +132,28 @@
             <button id="reset-progress" class="button button-danger" type="button">Reiniciar progresso</button>
           </div>
           <div id="progress-list" class="progress-list" aria-live="polite"></div>
+          <h2>Histórico de sessões</h2>
+          <p id="session-evolution" class="muted"></p>
+          <ol id="session-history" class="session-history"></ol>
+          <button id="export-backup" class="button button-secondary" type="button">Baixar backup do progresso</button>
+          <p class="muted">O arquivo reúne seu progresso V1 e o histórico V2 para cópia de segurança. Você controla o arquivo; o Poker101 não envia seus dados a nenhum serviço externo.</p>
+          <section class="backup-import" aria-labelledby="backup-import-title">
+            <h2 id="backup-import-title">Importar backup</h2>
+            <label for="import-backup-file">Selecione um backup JSON do Poker101</label>
+            <input id="import-backup-file" type="file" accept=".json,application/json">
+            <div id="import-review" class="import-review" hidden>
+              <p id="import-summary" role="status"></p>
+              <div id="import-modes" class="button-row" hidden>
+                <button id="import-merge" class="button button-secondary" type="button">Mesclar com o progresso local</button>
+                <button id="import-replace" class="button button-danger" type="button">Substituir o progresso local</button>
+              </div>
+              <div id="import-conflicts"></div>
+              <div class="button-row">
+                <button id="confirm-import" class="button button-primary" type="button" disabled>Confirmar importação</button>
+                <button id="cancel-import" class="button button-quiet" type="button">Cancelar</button>
+              </div>
+            </div>
+          </section>
           <p id="progress-message" class="message" role="status"></p>
         </section>
       </section>

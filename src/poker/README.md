@@ -17,6 +17,10 @@ Uma carta é `{ rank, suit }`. Valores são números de 2 a 14 (11 = valete, 12 
 - `legalActions(state)` lista os nomes de ações disponíveis ao próximo jogador. Para `bet` e `raise`, passe `toAmount` como o total que a pessoa pretende ter contribuído na rodada, não como valor adicional.
 - `applyAction(state, playerId, action, options)` aplica `fold`, `check`, `call`, `bet`, `raise` ou `all-in` e retorna um novo estado. Comando fora de turno ou ilegal lança erro sem alterar o estado anterior.
 - `resolveShowdown(state)` avalia as mãos, encontra vencedores e devolve pagamentos; fichas ímpares vão à primeira pessoa empatada à esquerda do botão. Vitória por desistência já retorna o pagamento no resultado do estado. Um estado que precise de pote secundário retorna `unsupported` e não é liquidado.
+- `calculateOuts({ playerCards, opponentCards, board })` enumera cartas que deixam a mão do jogador estritamente à frente da mão conhecida do oponente na próxima carta comunitária; cartas que empatam ficam separadas.
+- `calculateDrawOdds({ outCards, knownCards, cardsToCome })` calcula a chance exata de obter uma ou mais cartas de um conjunto fixo de outs em uma ou duas compras sem reposição. O conjunto de outs não é recalculado após a primeira compra.
+- `calculatePotOdds({ callAmount, pot })` calcula a equity de equilíbrio do call como `callAmount / (pot + callAmount)`, sem rake ou apostas futuras.
+- `calculateEquity({ playerCards, opponentCards, board })` enumera exatamente todos os runouts restantes contra uma mão conhecida a partir do flop; cada empate conta como metade do pote. `board` deve ter de três a cinco cartas para manter a enumeração local responsiva. Ranges e equity pré-flop não são suportados nesta versão.
 
 Os resultados incluem `category`, `label`, `tiebreak` e as cinco cartas selecionadas. Em empates, a seleção devolvida pode variar, mas `category` e `tiebreak` são iguais. Entradas com quantidade inválida, carta malformada ou carta física repetida lançam erro.
 

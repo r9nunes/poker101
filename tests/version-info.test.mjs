@@ -4,8 +4,8 @@ import test from "node:test";
 import { VERSION_INFO } from "../src/version-info.js";
 
 test("version information uses a separate app build and material edition", () => {
-  assert.equal(VERSION_INFO.applicationBuild, "dev-2026.12.01.1");
-  assert.equal(VERSION_INFO.materialEdition, "V1");
+  assert.equal(VERSION_INFO.applicationBuild, "dev-2026.12.02.3");
+  assert.equal(VERSION_INFO.materialEdition, "V2");
 });
 
 test("footer exposes Portuguese labels populated by the single version source", async () => {

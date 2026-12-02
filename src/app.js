@@ -5,11 +5,18 @@ import {
   getRecommendedLearningPath,
   gradeExercise,
   nextExercise,
+  createSessionHistoryStore,
+  buildProgressBackup,
+  parseProgressBackup,
+  readLocalProgress,
+  buildProgressImportPlan,
+  commitProgressImport,
 } from "./learning/index.js";
 import { renderMarkdown } from "./markdown-renderer.js";
 import { comparisonScenarioGroups } from "./ui/comparison-scenario.js";
 import { resolveInternalContentLink } from "./content/content-links.js";
 import { VERSION_INFO } from "./version-info.js";
+import { actGuidedHand, createGuidedHand, getGuidedHandView } from "./simulation/guided-hand.js";
 
 const CATEGORY_LABELS = {
   "high-card": "Carta alta", "one-pair": "Um par", "two-pair": "Dois pares",
@@ -22,6 +29,8 @@ const TOPIC_LABELS = {
   "order-categories": "Ordenar combinações",
   "compare-hands": "Comparar mãos",
   "best-five": "Escolher as melhores cinco cartas",
+  "strategy-decision": "Decisões pré-flop",
+  probabilities: "Probabilidades e pot odds",
 };
 const DIFFICULTY_LABELS = { beginner: "Iniciante", intermediate: "Intermediário", advanced: "Avançado" };
 const SUIT_LABELS = { clubs: "paus", diamonds: "ouros", hearts: "copas", spades: "espadas" };
@@ -38,6 +47,7 @@ const elements = {
   topicOptions: document.querySelector("#topic-options"),
   difficulty: document.querySelector("#difficulty-select"),
   mode: document.querySelector("#mode-select"),
+  format: document.querySelector("#practice-format"),
   countRow: document.querySelector("#count-row"),
   count: document.querySelector("#count-input"),
   sessionMessage: document.querySelector("#session-message"),
@@ -55,26 +65,155 @@ const elements = {
   progressList: document.querySelector("#progress-list"),
   progressMessage: document.querySelector("#progress-message"),
   resetProgress: document.querySelector("#reset-progress"),
+  simulationStatus: document.querySelector("#simulation-status"),
+  simulationPlayers: document.querySelector("#simulation-players"),
+  simulationPot: document.querySelector("#simulation-pot"),
+  simulationBoard: document.querySelector("#simulation-board"),
+  simulationActions: document.querySelector("#simulation-actions"),
+  simulationFeedback: document.querySelector("#simulation-feedback"),
+  simulationHistory: document.querySelector("#simulation-history"),
+  newGuidedHand: document.querySelector("#new-guided-hand"),
   applicationBuild: document.querySelector("#application-build"),
   materialEdition: document.querySelector("#material-edition"),
+  sessionHistory: document.querySelector("#session-history"),
+  sessionEvolution: document.querySelector("#session-evolution"),
+  exportBackup: document.querySelector("#export-backup"),
+  importFile: document.querySelector("#import-backup-file"),
+  importReview: document.querySelector("#import-review"),
+  importSummary: document.querySelector("#import-summary"),
+  importModes: document.querySelector("#import-modes"),
+  importMerge: document.querySelector("#import-merge"),
+  importReplace: document.querySelector("#import-replace"),
+  importConflicts: document.querySelector("#import-conflicts"),
+  confirmImport: document.querySelector("#confirm-import"),
+  cancelImport: document.querySelector("#cancel-import"),
 };
 
 let currentSession = null;
 let currentExercise = null;
 let answered = false;
 let progressStore = null;
+let sessionHistoryStore = null;
+let currentHistoryId = null;
+let simulationRecorded = false;
+let pendingImport = null;
 let currentModuleId = null;
+let currentGuidedHand = null;
 
 function getStore() {
   if (!progressStore) progressStore = createProgressStore();
   return progressStore;
 }
+function getHistoryStore(){if(!sessionHistoryStore)sessionHistoryStore=createSessionHistoryStore();return sessionHistoryStore;}
 
 function showView(viewName) {
   for (const view of elements.views) view.hidden = view.id !== `${viewName}-view`;
   for (const button of elements.viewButtons) button.setAttribute("aria-pressed", String(button.dataset.viewButton === viewName));
   if (viewName === "progress") renderProgress();
+  if (viewName === "simulate" && !currentGuidedHand) startGuidedHand();
   document.querySelector(`#${viewName}-title`)?.focus({ preventScroll: true });
+}
+
+function startGuidedHand() {
+  let historyError=null;
+  if(currentHistoryId){try{getHistoryStore().finish(currentHistoryId,"incomplete");}catch(error){historyError=error.message;}currentHistoryId=null;}
+  currentGuidedHand = createGuidedHand();
+  try{currentHistoryId=getHistoryStore().start({format:"simulation",topics:["guided-simulation"],mode:"single-hand",plannedCount:1});}catch(error){currentHistoryId=null;historyError=error.message;}simulationRecorded=false;
+  elements.simulationFeedback.textContent = historyError?`A mão pode ser jogada, mas não foi possível registrar a sessão: ${historyError}`:"Escolha uma ação legal para continuar a mão.";
+  renderGuidedHand();
+  if(historyError)elements.simulationFeedback.textContent=`A mão pode ser jogada, mas não foi possível registrar a sessão: ${historyError}`;
+}
+
+function renderGuidedHand() {
+  const view = getGuidedHandView(currentGuidedHand);
+  if((view.status==="showdown"||view.status==="complete")&&!simulationRecorded&&currentHistoryId){try{getHistoryStore().record(currentHistoryId,{outcome:view.result?.type??view.status});getHistoryStore().finish(currentHistoryId);currentHistoryId=null;simulationRecorded=true;}catch(error){elements.simulationFeedback.textContent=`Mão concluída, mas não foi possível salvar o resultado: ${error.message}`;currentHistoryId=null;simulationRecorded=true;}}
+  const street = ({ preflop: "Pré-flop", flop: "Flop", turn: "Turn", river: "River" })[view.street] ?? "Mão encerrada";
+  const actor = view.nextActorId === "learner" ? "Sua vez" : view.status === "showdown" ? "Showdown" : view.status === "complete" ? "Mão encerrada" : "Mão em andamento";
+  elements.simulationStatus.textContent = `${street} · ${actor}`;
+  elements.simulationPot.textContent = `Pote: ${view.pot} fichas · Aposta atual da rodada: ${view.currentBet}`;
+  elements.simulationPlayers.replaceChildren();
+  for (const player of view.players) {
+    const card = document.createElement("section");
+    card.className = `simulation-player${player.isLearner ? " is-learner" : ""}`;
+    card.append(makeTextElement("h2", `${player.isLearner ? "Você" : "Oponente didático"} · ${player.position}`));
+    card.append(makeTextElement("p", `Stack: ${player.stack} · Aposta nesta rodada: ${player.roundBet} · Estado: ${player.status === "all-in" ? "all-in" : player.status === "folded" ? "desistiu" : "na mão"}`));
+    card.append(renderCards(player.holeCards, player.holeCards ? "Cartas privadas" : "Cartas privadas ocultas"));
+    elements.simulationPlayers.append(card);
+  }
+  elements.simulationBoard.replaceChildren(...renderCards(view.board, "Cartas comunitárias").childNodes);
+  elements.simulationActions.replaceChildren();
+  const names = { fold: "Desistir", check: "Passar", call: "Pagar", bet: "Apostar", raise: "Aumentar", "all-in": "All-in" };
+  for (const action of view.actions) {
+    const wrapper = document.createElement("div");
+    wrapper.className = "simulation-action";
+    if (action === "bet" || action === "raise") {
+      const state = currentGuidedHand.state;
+      const player = state.players.find(({ id }) => id === state.nextActorId);
+      const input = document.createElement("input");
+      input.type = "number";
+      input.id = `simulation-${action}-amount`;
+      input.inputMode = "numeric";
+      input.min = String(action === "bet" ? state.bigBlind : state.currentBet + state.lastFullRaise);
+      input.max = String(player.roundBet + player.stack);
+      input.step = "1";
+      input.value = input.min;
+      input.setAttribute("aria-label", `${action === "bet" ? "Valor da aposta" : "Valor total do aumento na rodada"} em fichas`);
+      wrapper.append(input);
+    }
+    const button = makeTextElement("button", names[action], `button ${action === "fold" ? "button-quiet" : "button-primary"}`);
+    button.type = "button";
+    button.dataset.simulationAction = action;
+    wrapper.append(button);
+    elements.simulationActions.append(wrapper);
+  }
+  const done = view.status === "showdown" || view.status === "complete" || view.status === "unsupported";
+  elements.newGuidedHand.hidden = !done;
+  if (view.result?.type === "showdown") {
+    const tied = view.result.winners.length > 1;
+    const label = tied ? `Empate: pote dividido entre ${view.result.winners.length} jogadores.` : `${view.result.winners[0] === "learner" ? "Você venceu" : "O oponente venceu"}.`;
+    elements.simulationFeedback.textContent = `${label} Pote: ${view.result.pot} fichas.`;
+  } else if (view.result?.type === "uncontested") {
+    elements.simulationFeedback.textContent = `${view.result.winners[0] === "learner" ? "Você venceu" : "O oponente venceu"} porque a outra pessoa desistiu. Pote: ${view.result.pot} fichas.`;
+  } else if (view.status === "unsupported") {
+    elements.simulationFeedback.textContent = "Esta mão requer um pote secundário e não pode ser apresentada como concluída.";
+  }
+  elements.simulationHistory.replaceChildren(...view.history.map((event) => makeTextElement("li", event.explanation)));
+}
+
+function renderCards(cards, label) {
+  const group = document.createElement("div");
+  group.className = "simulation-cards";
+  group.setAttribute("aria-label", label);
+  if (!cards) {
+    group.append(makeTextElement("span", "Ocultas", "muted"));
+    return group;
+  }
+  if (cards.length === 0) group.append(makeTextElement("span", "Ainda não distribuídas", "muted"));
+  for (const card of cards) {
+    const face = makeTextElement("span", `${rankSymbol(card.rank)}${SUIT_SYMBOLS[card.suit]}`);
+    face.className = `playing-card${card.suit === "hearts" || card.suit === "diamonds" ? " playing-card--red" : ""}`;
+    face.setAttribute("aria-label", formatCard(card));
+    group.append(face);
+  }
+  return group;
+}
+
+function performGuidedAction(action) {
+  try {
+    const options = {};
+    if (action === "bet" || action === "raise") {
+      const value = Number(elements.simulationActions.querySelector(`#simulation-${action}-amount`)?.value);
+      if (!Number.isInteger(value)) throw new Error("Informe um valor inteiro de fichas.");
+      options.toAmount = value;
+    }
+    const previousCount = currentGuidedHand.history.length;
+    currentGuidedHand = actGuidedHand(currentGuidedHand, action, options);
+    const latest = currentGuidedHand.history.slice(previousCount).map(({ explanation }) => explanation).join(" ");
+    elements.simulationFeedback.textContent = latest;
+    renderGuidedHand();
+  } catch (error) {
+    elements.simulationFeedback.textContent = `Ação não aplicada: ${error.message}`;
+  }
 }
 
 function renderPath() {
@@ -213,15 +352,19 @@ function syncModeFields() {
   elements.countRow.hidden = continuous;
 }
 
+function syncPracticeFormat(){const exercises=elements.format.value==="exercise";elements.topicOptions.closest("fieldset").hidden=!exercises;elements.difficulty.closest(".config-row").hidden=!exercises;elements.mode.closest(".config-row").hidden=!exercises;elements.countRow.hidden=!exercises||elements.mode.value==="continuous";}
+
 function startSession(event) {
   event.preventDefault();
   elements.sessionMessage.textContent = "";
+  if(elements.format.value==="simulation") {elements.configForm.hidden=true;elements.trainHeading.hidden=true;showView("simulate");return;}
   const topics = [...elements.topicOptions.querySelectorAll("input:checked")].map((input) => input.value);
   const mode = elements.mode.value;
   const options = { topics, difficulty: elements.difficulty.value, mode };
   if (mode === "fixed") options.count = Number(elements.count.value);
   try {
     currentSession = createPracticeSession(options);
+    currentHistoryId=getHistoryStore().start({format:"exercise",topics,difficulty:options.difficulty,mode,plannedCount:options.count??null});
     elements.configForm.hidden = true;
     elements.trainHeading.hidden = true;
     elements.exercisePanel.hidden = false;
@@ -235,6 +378,7 @@ function showNextExercise() {
   const result = nextExercise(currentSession);
   if (!result.exercise) {
     currentSession = null;
+    if(currentHistoryId){getHistoryStore().finish(currentHistoryId);currentHistoryId=null;}
     currentExercise = null;
     elements.exercisePanel.hidden = true;
     elements.configForm.hidden = false;
@@ -266,6 +410,15 @@ function showNextExercise() {
 function renderExerciseScenario(exercise) {
   elements.scenario.replaceChildren();
   elements.scenario.hidden = true;
+  if (exercise.type === "strategy-decision") {
+    const s=exercise.scenario;
+    const block=document.createElement("section"); block.className="comparison-group";
+    block.append(makeTextElement("h3",`${s.position} · blinds ${s.blinds} · stack inicial ${s.stack} fichas (${s.bigBlinds} BB) · pote ${s.pot} · aposta atual ${s.currentBet} · para pagar ${s.amountToCall}`));
+    block.append(makeTextElement("p",`Mesa com ${s.tableSize} lugares; stacks restantes por assento: ${s.tableStacks.map(p=>`${p.stack} fichas`).join(", ")} · ante ${s.ante}.`));
+    block.append(renderCards(s.cards,"Suas cartas privadas"));
+    block.append(makeTextElement("p",s.context));
+    elements.scenario.append(block); elements.scenario.hidden=false; return;
+  }
   if (exercise.type !== "compare-hands") return;
 
   for (const groupData of comparisonScenarioGroups(exercise.scenario)) {
@@ -371,6 +524,13 @@ function renderAnswerOptions(exercise) {
     const choices = [["playerA", "Jogador A"], ["tie", "Empate"], ["playerB", "Jogador B"]];
     for (const [value, label] of choices) group.append(makeChoiceLabel(value, label, "radio", "answer-outcome"));
     elements.answerOptions.append(group);
+  } else if (exercise.type === "strategy-decision") {
+    const group=makeFieldset("Escolha uma ação");
+    const labels={fold:"Desistir",check:"Passar",call:"Pagar",bet:"Apostar",raise:"Aumentar", "all-in":"All-in"};
+    for(const action of exercise.options) group.append(makeChoiceLabel(action,labels[action],"radio","answer-action"));
+    elements.answerOptions.append(group);
+  } else if(exercise.type==="probabilities") {
+    const group=makeFieldset("Equity de equilíbrio em porcentagem");const label=document.createElement("label");label.className="config-row";label.append(makeTextElement("span","Sua resposta (%)"));const input=document.createElement("input");input.type="number";input.name="answer-percentage";input.min="0";input.max="100";input.step="0.1";input.inputMode="decimal";label.append(input);group.append(label);elements.answerOptions.append(group);
   } else if (exercise.type === "best-five") {
     const group = makeFieldset("Selecione exatamente cinco cartas");
     group.classList.add("card-choices");
@@ -424,6 +584,7 @@ function submitAnswer(event) {
   }
   try {
     getStore().recordResult({ exercise: currentExercise, isCorrect: grade.isCorrect });
+    if(currentHistoryId)getHistoryStore().record(currentHistoryId,{topic:currentExercise.topic,isCorrect:grade.isCorrect});
   } catch (error) {
     const saveError = makeTextElement("p", `Resposta corrigida, mas não foi possível salvar o progresso: ${error.message}`, "message");
     elements.feedback.append(saveError);
@@ -440,6 +601,8 @@ function readResponse(exercise) {
   if (exercise.type === "compare-hands") {
     return { outcome: elements.answerOptions.querySelector("input[name='answer-outcome']:checked")?.value };
   }
+  if (exercise.type === "strategy-decision") return {action:elements.answerOptions.querySelector("input[name='answer-action']:checked")?.value};
+  if(exercise.type==="probabilities")return {percentage:elements.answerOptions.querySelector("input[name='answer-percentage']")?.value};
   return { selectedCards: [...elements.answerOptions.querySelectorAll("input[name='selected-card']:checked")].map((input) => {
     const [rank, suit] = input.value.split(":");
     return { rank: Number(rank), suit };
@@ -451,6 +614,8 @@ function formatCorrectAnswer(answer) {
   if (Object.hasOwn(answer, "orderedCategories")) return answer.orderedCategories.map((id) => CATEGORY_LABELS[id] ?? id).join(" → ");
   if (Object.hasOwn(answer, "outcome")) return ({ playerA: "Vitória do jogador A", playerB: "Vitória do jogador B", tie: "Empate" })[answer.outcome];
   if (Object.hasOwn(answer, "selectedCards")) return answer.selectedCards.map(formatCard).join(" · ");
+  if (Object.hasOwn(answer,"action")) return ({fold:"Desistir",check:"Passar",call:"Pagar",bet:"Apostar",raise:"Aumentar","all-in":"All-in"})[answer.action];
+  if(Object.hasOwn(answer,"percentage"))return `${answer.percentage}%`;
   return "";
 }
 
@@ -481,9 +646,101 @@ function renderProgress() {
       elements.progressList.append(item);
     }
     if (progress.attempts.length === 0) elements.progressMessage.textContent = "Ainda não há tentativas registradas. Faça uma sessão de treino para começar.";
+    const sessions=getHistoryStore().getHistory().slice().reverse();
+    const totals=new Map();for(const s of sessions)for(const r of s.results){const key=r.topic??(s.format==="simulation"?"guided-simulation":"outro");const x=totals.get(key)??{attempts:0,correct:0,outcomes:{}};x.attempts++;if(typeof r.isCorrect==="boolean"){if(r.isCorrect)x.correct++;}else if(r.outcome)x.outcomes[r.outcome]=(x.outcomes[r.outcome]??0)+1;totals.set(key,x);}
+    elements.sessionEvolution.textContent=totals.size?[...totals].map(([topic,x])=>topic==="guided-simulation"?`Simulações guiadas: ${x.attempts} mãos · ${Object.entries(x.outcomes).map(([outcome,count])=>`${outcome} ${count}`).join(", ")}`:`${TOPIC_LABELS[topic]??topic}: ${x.correct}/${x.attempts} acertos`).join(" · "):"Sem resultados de sessão registrados ainda.";
+    elements.sessionHistory.replaceChildren(...sessions.map(s=>makeTextElement("li",`${s.format==="exercise"?"Exercícios":"Simulação"} · ${new Date(s.startedAt).toLocaleString("pt-BR")} · ${s.status==="completed"?"concluída":"incompleta"} · ${s.results.length} resultados`)));
   } catch (error) {
     elements.progressMessage.textContent = `Não foi possível ler o progresso local: ${error.message}`;
   }
+}
+
+function exportBackup(){
+  try {const data=buildProgressBackup({progressStore:getStore(),sessionHistoryStore:getHistoryStore()});
+    if(!data){elements.progressMessage.textContent="Não há progresso local para exportar.";return;}
+    const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download=`poker101-backup-${new Date().toISOString().slice(0,10)}.json`;a.click();URL.revokeObjectURL(url);elements.progressMessage.textContent="Backup baixado. O arquivo está sob seu controle e os dados continuam neste navegador; nada é enviado a um serviço externo.";
+  } catch(error){elements.progressMessage.textContent=`Não foi possível exportar o progresso: ${error.message}`;}
+}
+
+async function loadProgressImport(file){
+  elements.progressMessage.textContent="";
+  pendingImport=null;
+  elements.importReview.hidden=true;
+  elements.importConflicts.replaceChildren();
+  elements.confirmImport.disabled=true;
+  if(!file)return;
+  try{
+    const backup=parseProgressBackup(await file.text());
+    const current=readLocalProgress();
+    pendingImport={backup,current,fileName:file.name,mode:null,conflictChoices:Object.create(null),conflicts:[],plan:null};
+    elements.importReview.hidden=false;
+    const hasLocalData=current.attempts.length>0||current.sessions.length>0;
+    elements.importModes.hidden=!hasLocalData;
+    if(!hasLocalData){pendingImport.mode="replace";renderImportPlan();}
+    else elements.importSummary.textContent=`Backup válido: ${backup.progress.attempts.length} tentativas V1 e ${backup.sessions.length} sessões V2. No navegador: ${current.attempts.length} tentativas V1 e ${current.sessions.length} sessões V2. Escolha mesclar ou substituir para ver o efeito antes de confirmar.`;
+  }catch(error){pendingImport=null;elements.progressMessage.textContent=`Não foi possível preparar a importação: ${error.message}`;}
+}
+
+function beginImportMode(mode){
+  if(!pendingImport)return;
+  pendingImport.mode=mode;pendingImport.conflictChoices=Object.create(null);pendingImport.conflicts=[];renderImportPlan();
+}
+
+function renderImportPlan(){
+  if(!pendingImport?.mode)return;
+  try{
+    const result=buildProgressImportPlan({backup:pendingImport.backup,current:pendingImport.current,mode:pendingImport.mode,conflictChoices:pendingImport.conflictChoices});
+    if(!result.complete&&pendingImport.conflicts.length===0)pendingImport.conflicts=result.conflicts;
+    pendingImport.plan=result.complete?result:null;
+    elements.importConflicts.replaceChildren();
+    if(pendingImport.mode==="merge"&&pendingImport.conflicts.length){
+      for(const [index,conflict] of pendingImport.conflicts.entries()){
+        const group=makeFieldset(`Sessão em conflito ${index+1}`);
+        group.append(makeTextElement("p",`Mesmo ID (${conflict.id}). Local: ${formatSessionConflict(conflict.local)}. Backup: ${formatSessionConflict(conflict.backup)}.`));
+        const choices=[["local","Manter a versão local"],["backup","Usar a versão do backup"],["both","Manter ambas como sessões separadas"]];
+        for(const [value,label] of choices){const choice=makeChoiceLabel(value,label,"radio",`conflict-${index}`);const input=choice.querySelector("input");input.dataset.conflictId=conflict.id;input.checked=pendingImport.conflictChoices[conflict.id]===value;group.append(choice);}
+        elements.importConflicts.append(group);
+      }
+    }
+    if(!result.complete){elements.importSummary.textContent=`Há ${result.conflicts.length} conflito(s) de sessão. Escolha uma opção para cada; nada foi gravado.`;elements.confirmImport.disabled=true;return;}
+    elements.importSummary.textContent=describeImportSummary(result.summary,pendingImport.current,pendingImport.backup);
+    elements.confirmImport.textContent=pendingImport.mode==="replace"?"Confirmar substituição":"Confirmar mesclagem";
+    elements.confirmImport.disabled=false;
+  }catch(error){pendingImport.plan=null;elements.confirmImport.disabled=true;elements.importSummary.textContent=`Não foi possível preparar o plano: ${error.message}`;}
+}
+
+function describeImportSummary(summary,current,backup){
+  if(summary.mode==="replace")return `Substituirá ${current.attempts.length} tentativas V1 e ${current.sessions.length} sessões V2 por ${backup.progress.attempts.length} tentativas e ${backup.sessions.length} sessões do arquivo. A confirmação grava ambos os conjuntos, inclusive listas vazias.`;
+  return `Mesclagem: ${summary.attemptsAdded} tentativas adicionadas, ${summary.attemptsDeduplicated} duplicatas V1 removidas; ${summary.sessionsAdded} sessões adicionadas, ${summary.sessionsDeduplicated} duplicatas V2 removidas, ${summary.sessionsKeptLocal} conflitos mantidos locais, ${summary.sessionsReplaced} substituídos pelo backup e ${summary.sessionsCopied} mantidos em cópias separadas.`;
+}
+
+function formatSessionConflict(session){const format=session.format==="exercise"?"Exercícios":"Simulação";const topics=session.topics.join(", ");const end=session.endedAt?new Date(session.endedAt).toLocaleString("pt-BR"):"sem encerramento";return `${format} (${topics}), ${session.status}, ${session.results} resultado(s), início ${new Date(session.startedAt).toLocaleString("pt-BR")}, fim ${end}`;}
+
+function handleImportConflictChoice(event){
+  const input=event.target.closest("input[data-conflict-id]");
+  if(!input||!pendingImport)return;
+  pendingImport.conflictChoices[input.dataset.conflictId]=input.value;
+  renderImportPlan();
+}
+
+function confirmProgressImport(){
+  if(!pendingImport?.plan)return;
+  try{
+    const result=commitProgressImport({plan:pendingImport.plan});
+    const summary=describeImportSummary(result,pendingImport.current,pendingImport.backup);
+    pendingImport=null;elements.importReview.hidden=true;elements.importFile.value="";
+    renderProgress();elements.progressMessage.textContent=`Importação concluída. ${summary}`;
+  }catch(error){
+    if(error.message.includes("mudou durante a importação")){pendingImport=null;elements.importReview.hidden=true;elements.importFile.value="";}
+    if(error.partialKeys){pendingImport=null;elements.importReview.hidden=true;elements.importFile.value="";}
+    elements.progressMessage.textContent=error.message;
+    if(!error.partialKeys){renderProgress();elements.progressMessage.textContent=error.message;}
+  }
+}
+
+function cancelProgressImport(){
+  pendingImport=null;elements.importReview.hidden=true;elements.importConflicts.replaceChildren();elements.confirmImport.disabled=true;elements.importFile.value="";
+  elements.progressMessage.textContent="Importação cancelada; o progresso local não foi alterado.";
 }
 
 function resetProgress() {
@@ -510,10 +767,12 @@ elements.applicationBuild.textContent = `Aplicação · build ${VERSION_INFO.app
 elements.materialEdition.textContent = `Material ${VERSION_INFO.materialEdition}`;
 for (const button of elements.viewButtons) button.addEventListener("click", () => showView(button.dataset.viewButton));
 elements.configForm.addEventListener("submit", startSession);
-elements.mode.addEventListener("change", syncModeFields);
+elements.mode.addEventListener("change", () => {syncModeFields();syncPracticeFormat();});
+elements.format.addEventListener("change",syncPracticeFormat);
 elements.answerForm.addEventListener("submit", submitAnswer);
 elements.nextExercise.addEventListener("click", showNextExercise);
 elements.endSession.addEventListener("click", () => {
+  if(currentHistoryId){getHistoryStore().finish(currentHistoryId,"incomplete");currentHistoryId=null;}
   currentSession = null;
   currentExercise = null;
   elements.exercisePanel.hidden = true;
@@ -522,6 +781,19 @@ elements.endSession.addEventListener("click", () => {
   elements.sessionMessage.textContent = "Sessão encerrada. Você pode configurar outra quando quiser.";
 });
 elements.resetProgress.addEventListener("click", resetProgress);
+elements.exportBackup.addEventListener("click",exportBackup);
+elements.importFile.addEventListener("change",event=>loadProgressImport(event.target.files?.[0]));
+elements.importMerge.addEventListener("click",()=>beginImportMode("merge"));
+elements.importReplace.addEventListener("click",()=>beginImportMode("replace"));
+elements.importConflicts.addEventListener("change",handleImportConflictChoice);
+elements.confirmImport.addEventListener("click",confirmProgressImport);
+elements.cancelImport.addEventListener("click",cancelProgressImport);
+elements.simulationActions.addEventListener("click", (event) => {
+  const button = event.target.closest("button[data-simulation-action]");
+  if (button) performGuidedAction(button.dataset.simulationAction);
+});
+elements.newGuidedHand.addEventListener("click", startGuidedHand);
 syncModeFields();
+syncPracticeFormat();
 renderSessionOptions();
 renderPath();
