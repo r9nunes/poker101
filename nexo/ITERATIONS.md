@@ -1,5 +1,19 @@
 # Registro de iterações — Poker101
 
+## I-17 — Preferência de tema da interface
+
+- **Objetivo:** permitir escolher tema claro, escuro ou acompanhar a preferência do sistema.
+- **Situação:** encerrada em 2026-12-05.
+- **Ticket selecionado:** T-026 — Preferência de tema claro, escuro ou sistema (nível normal; prioridade normal, próximo da fila/26; marco sem atribuição).
+- **Tickets concluídos:** T-026 — implementação e verificações CA1–CA5 concluídas; Product Owner acessou a aplicação e aprovou o resultado. Evidências em [`tickets/T-026.md`](tickets/T-026.md).
+- **Tickets incompletos:** nenhum.
+- **Bugs bloqueadores adicionados:** nenhum.
+- **Alterações de escopo aprovadas:** nenhuma.
+- **Desvios da prioridade aprovada:** nenhum; T-026 era a posição 26, próximo ticket da fila, e foi o único selecionado.
+- **Decisões relevantes:** sem atribuição a marco; a aparência é salva separadamente no navegador e, se o armazenamento estiver indisponível, a interface continua acompanhando o sistema.
+- **Resultado:** DoD de T-026 satisfeito. Nenhum release ou publicação realizado.
+- **Próximo passo:** alinhar escopo/prioridade com Product Owner antes de planejar I-18.
+
 ## I-16 — Importação validada de progresso
 
 - **Objetivo:** importar um backup Poker101 validado, permitindo mesclar/substituir e resolver colisões de sessões explicitamente.

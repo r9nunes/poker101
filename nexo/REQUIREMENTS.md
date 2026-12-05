@@ -26,6 +26,7 @@ Fonte: [`docs/PRD.md`](../docs/PRD.md), revisado após a revisão complementar r
 - **R-17 — Sessões e histórico V2:** permitir treinar regras, probabilidades e simulação e consultar histórico de sessões e evolução do desempenho. Ver RF05, RF07.
 - **R-18 — Exportação do progresso (V2):** permitir exportar manualmente o progresso local para backup ou transferência, sem serviço remoto. Ver RF11.
 - **R-19 — Importação do progresso (V2):** permitir importar manualmente um backup validado para restaurar ou transferir o progresso, sem serviço remoto e sem descartar dados existentes silenciosamente. A política para conflitos entre dados será definida na especificação. Ver RF11.
+- **R-20 — Tema da interface:** permitir escolher tema claro, escuro ou seguir a preferência do sistema operacional, com a escolha aplicada à interface e preservada entre visitas no mesmo navegador.
 
 - **V2:** simulação guiada com regras reais de No-Limit Texas Hold’em para um conjunto restrito de situações válidas; exercícios de probabilidades e estratégia com premissas explícitas; exportação e importação do progresso. Os requisitos R-12–R-19 mapeiam esse escopo.
 - **V3:** revisão adaptativa e ampliação da cobertura de No-Limit, incluindo situações com potes secundários; suporte offline opcional na versão hospedada.

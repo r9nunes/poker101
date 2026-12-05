@@ -48,3 +48,9 @@ Em 2026-12-01, o Product Owner aprovou a sequência T-017–T-025 e autorizou in
 | 18 | [T-018](tickets/T-018.md) | Conteúdo e consulta rápida de ações, rodadas, posições e apostas | Concluído I-12 | — |
 
 **Decisões registradas:** T-025 importação/mesclagem/substituição foi concluído na I-16; a política de conflitos está documentada no ticket. A escolha de mão conhecida para equity em T-020 foi registrada na I-14.
+
+## Ticket extra concluído
+
+| Ticket | Resumo | Situação | Prioridade/marco |
+|---|---|---|---|
+| [T-026](tickets/T-026.md) | Preferência de tema claro, escuro ou sistema | Concluído I-17 | Normal; 26 / sem atribuição |

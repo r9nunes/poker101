@@ -38,6 +38,7 @@ const SUIT_SYMBOLS = { clubs: "♣", diamonds: "♦", hearts: "♥", spades: "�
 const RANK_LABELS = { 11: "valete", 12: "dama", 13: "rei", 14: "ás" };
 
 const elements = {
+  themePreference: document.querySelector("#theme-preference"),
   views: [...document.querySelectorAll(".app-view")],
   viewButtons: [...document.querySelectorAll("[data-view-button]")],
   pathList: document.querySelector("#path-list"),
@@ -762,6 +763,42 @@ function makeTextElement(tagName, text, className = "") {
 }
 
 function capitalize(value) { return value.charAt(0).toUpperCase() + value.slice(1); }
+
+const THEME_STORAGE_KEY = "poker101.theme";
+const systemTheme = window.matchMedia("(prefers-color-scheme: dark)");
+
+function readThemePreference() {
+  try {
+    const saved = window.localStorage.getItem(THEME_STORAGE_KEY);
+    return ["system", "light", "dark"].includes(saved) ? saved : "system";
+  } catch {
+    return "system";
+  }
+}
+
+function applyTheme(preference) {
+  const validPreference = ["system", "light", "dark"].includes(preference) ? preference : "system";
+  const resolvedTheme = validPreference === "system" ? (systemTheme.matches ? "dark" : "light") : validPreference;
+  document.documentElement.dataset.theme = resolvedTheme;
+  document.documentElement.style.colorScheme = resolvedTheme;
+  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", resolvedTheme === "dark" ? "#111916" : "#12332b");
+}
+
+function saveThemePreference(preference) {
+  applyTheme(preference);
+  try {
+    window.localStorage.setItem(THEME_STORAGE_KEY, preference);
+  } catch {
+    // A indisponibilidade do storage não deve impedir a troca de tema nesta sessão.
+  }
+}
+
+elements.themePreference.value = readThemePreference();
+applyTheme(elements.themePreference.value);
+elements.themePreference.addEventListener("change", () => saveThemePreference(elements.themePreference.value));
+systemTheme.addEventListener("change", () => {
+  if (elements.themePreference.value === "system") applyTheme("system");
+});
 
 elements.applicationBuild.textContent = `Aplicação · build ${VERSION_INFO.applicationBuild}`;
 elements.materialEdition.textContent = `Material ${VERSION_INFO.materialEdition}`;
