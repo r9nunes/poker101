@@ -54,3 +54,17 @@ Em 2026-12-01, o Product Owner aprovou a sequência T-017–T-025 e autorizou in
 | Ticket | Resumo | Situação | Prioridade/marco |
 |---|---|---|---|
 | [T-026](tickets/T-026.md) | Preferência de tema claro, escuro ou sistema | Concluído I-17 | Normal; 26 / sem atribuição |
+
+## Prioridade aprovada após I-17 — concluída na I-18
+
+Em 2026-12-05, o Product Owner priorizou a exibição das combinações ao final da simulação como próximo item da fila.
+
+| Prioridade | Ticket | Resumo | Situação | Dependências |
+|---:|---|---|---|---|
+| 27 | [T-027](tickets/T-027.md) | Identificar combinações ao final da simulação | Concluído I-18 | — |
+
+## Prioridade aprovada para I-18 — concluída
+
+| Prioridade | Ticket | Resumo | Situação | Dependências |
+|---|---|---|---|---|
+| 28 | [T-028](tickets/T-028.md) | Sincronizar numeração da navegação lateral com os módulos | Concluído I-18 | — |

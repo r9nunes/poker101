@@ -1,5 +1,24 @@
 # Registro de iterações — Poker101
 
+## I-18 — Clareza dos resultados da simulação e da navegação de módulos
+
+- **Objetivo:** melhorar a clareza da aprendizagem ao mostrar as combinações no fim da simulação e alinhar os identificadores dos módulos na navegação e no conteúdo.
+- **Situação:** encerrada em 2026-12-05.
+- **Tickets selecionados:** T-027 — Identificar combinações ao final da simulação (prioridade 27, nível normal) e T-028 — Sincronizar numeração da navegação lateral com os módulos (prioridade 28, nível simples), nessa ordem; sem dependências.
+- **Justificativa:** T-027 foi priorizado para iniciar I-18; Product Owner aprovou incluir T-028 em seguida como prioridade 28.
+- **Etapa atual:** encerrada; todos os tickets selecionados foram concluídos.
+- **Implementação e verificação de T-028:** a navegação exibe os identificadores M00–M11 ao lado dos títulos. CA1 passou por inspeção do mapeamento entre IDs e rótulos. `node --test` passou (68/68); `node --check src/app.js` e `git diff --check` passaram.
+- **Ordem executada:** por solicitação explícita do Product Owner, T-028 foi implementado antes da revisão visual pendente de T-027. O desvio da sequência 27–28 foi autorizado em 2026-12-05.
+- **Tickets concluídos:** T-027 (CA1–CA5 passaram nos testes/inspeção do implementador e foram aprovados pelo Product Owner); T-028 (CA1 passou e foi aprovado pelo Product Owner).
+- **Verificações:** suíte `node --test` passou com 68 testes; `node --check src/app.js` e `git diff --check` passaram. A revisão visual automatizada não foi possível; o Product Owner revisou e aprovou o resultado de T-027.
+- **Desvio da prioridade:** T-028 foi executado antes da revisão visual de T-027 a pedido do Product Owner; registrado e aprovado.
+- **Resultado:** DoD satisfeito para T-027 e T-028. Sem publicação ou release.
+- **Tickets incompletos:** nenhum.
+- **Bugs bloqueadores adicionados:** nenhum.
+- **Alterações de escopo aprovadas:** complemento de R-16 para exibir categorias ao fim do showdown; R-21 e T-028 adicionados à iteração após aprovação do Product Owner.
+- **Resultado de fechamento:** iteração concluída; DoD satisfeito. Nenhuma publicação, release ou push realizado.
+- **Próximo passo:** alinhar com o Product Owner o escopo e as prioridades antes de planejar I-19.
+
 ## I-17 — Preferência de tema da interface
 
 - **Objetivo:** permitir escolher tema claro, escuro ou acompanhar a preferência do sistema.

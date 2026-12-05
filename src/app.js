@@ -138,6 +138,12 @@ function renderGuidedHand() {
     card.className = `simulation-player${player.isLearner ? " is-learner" : ""}`;
     card.append(makeTextElement("h2", `${player.isLearner ? "Você" : "Oponente didático"} · ${player.position}`));
     card.append(makeTextElement("p", `Stack: ${player.stack} · Aposta nesta rodada: ${player.roundBet} · Estado: ${player.status === "all-in" ? "all-in" : player.status === "folded" ? "desistiu" : "na mão"}`));
+    const evaluation = view.result?.type === "showdown"
+      ? view.result.evaluations.find(({ id }) => id === player.id)?.evaluation
+      : null;
+    if (evaluation) {
+      card.append(makeTextElement("p", `Combinação: ${CATEGORY_LABELS[evaluation.category]}`, "simulation-hand-category"));
+    }
     card.append(renderCards(player.holeCards, player.holeCards ? "Cartas privadas" : "Cartas privadas ocultas"));
     elements.simulationPlayers.append(card);
   }
@@ -172,7 +178,8 @@ function renderGuidedHand() {
   if (view.result?.type === "showdown") {
     const tied = view.result.winners.length > 1;
     const label = tied ? `Empate: pote dividido entre ${view.result.winners.length} jogadores.` : `${view.result.winners[0] === "learner" ? "Você venceu" : "O oponente venceu"}.`;
-    elements.simulationFeedback.textContent = `${label} Pote: ${view.result.pot} fichas.`;
+    const evaluations = Object.fromEntries(view.result.evaluations.map(({ id, evaluation }) => [id, CATEGORY_LABELS[evaluation.category]]));
+    elements.simulationFeedback.textContent = `${label} Sua combinação: ${evaluations.learner}. Combinação do oponente: ${evaluations["practice-opponent"]}. Pote: ${view.result.pot} fichas.`;
   } else if (view.result?.type === "uncontested") {
     elements.simulationFeedback.textContent = `${view.result.winners[0] === "learner" ? "Você venceu" : "O oponente venceu"} porque a outra pessoa desistiu. Pote: ${view.result.pot} fichas.`;
   } else if (view.status === "unsupported") {
@@ -226,13 +233,16 @@ function renderPath() {
     button.className = "path-button";
     button.dataset.moduleId = module.id;
     button.setAttribute("aria-pressed", "false");
+    const moduleCode = document.createElement("span");
+    moduleCode.className = "path-module-code";
+    moduleCode.textContent = module.id.toUpperCase();
     const label = document.createElement("span");
     const title = document.createElement("strong");
     title.textContent = module.title;
     const subtitle = document.createElement("small");
     subtitle.textContent = module.canStartAt ? "Disponível para começar" : "Na sequência recomendada";
     label.append(title, subtitle);
-    button.append(label);
+    button.append(moduleCode, label);
     button.addEventListener("click", () => openModule(module.id));
     item.append(button);
     elements.pathList.append(item);

@@ -22,11 +22,12 @@ Fonte: [`docs/PRD.md`](../docs/PRD.md), revisado após a revisão complementar r
 - **R-13 — Conteúdo de regras e consulta rápida (V2):** ensinar ações, rodadas, posições e apostas segundo No-Limit Texas Hold’em e disponibilizar consulta rápida correspondente. Ver M06–M09, RF01, RF10.
 - **R-14 — Probabilidades e exercícios (V2):** ensinar e praticar outs, odds, pot odds e equity com premissas explícitas e distribuição natural pertinente. Ver M10, RF02–RF04.
 - **R-15 — Estratégia básica e exercícios (V2):** ensinar avaliação de mãos iniciais, posições e decisões básicas em situações válidas de No-Limit; explicar premissas e distinguir ações inválidas, possíveis e recomendadas. Ver M11, RF01–RF04.
-- **R-16 — Simulação guiada (V2):** apresentar progressivamente cartas, jogadores, posições, apostas, ações e consequências numa mão válida de No-Limit, incluindo empate/divisão de pote e sem situações que exijam pote secundário. Ver M12, RF09.
+- **R-16 — Simulação guiada (V2):** apresentar progressivamente cartas, jogadores, posições, apostas, ações e consequências numa mão válida de No-Limit, incluindo empate/divisão de pote e sem situações que exijam pote secundário. Ao final da mão, identificar a categoria da melhor combinação do usuário e do oponente. Ver M12, RF09.
 - **R-17 — Sessões e histórico V2:** permitir treinar regras, probabilidades e simulação e consultar histórico de sessões e evolução do desempenho. Ver RF05, RF07.
 - **R-18 — Exportação do progresso (V2):** permitir exportar manualmente o progresso local para backup ou transferência, sem serviço remoto. Ver RF11.
 - **R-19 — Importação do progresso (V2):** permitir importar manualmente um backup validado para restaurar ou transferir o progresso, sem serviço remoto e sem descartar dados existentes silenciosamente. A política para conflitos entre dados será definida na especificação. Ver RF11.
 - **R-20 — Tema da interface:** permitir escolher tema claro, escuro ou seguir a preferência do sistema operacional, com a escolha aplicada à interface e preservada entre visitas no mesmo navegador.
+- **R-21 — Identificação consistente dos módulos:** a numeração exibida na navegação lateral deve corresponder ao identificador de cada módulo apresentado no título do conteúdo, incluindo o M00 introdutório.
 
 - **V2:** simulação guiada com regras reais de No-Limit Texas Hold’em para um conjunto restrito de situações válidas; exercícios de probabilidades e estratégia com premissas explícitas; exportação e importação do progresso. Os requisitos R-12–R-19 mapeiam esse escopo.
 - **V3:** revisão adaptativa e ampliação da cobertura de No-Limit, incluindo situações com potes secundários; suporte offline opcional na versão hospedada.

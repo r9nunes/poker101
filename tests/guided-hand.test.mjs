@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { card, createDeck } from "../src/poker/cards.js";
+import { evaluateBestHand } from "../src/poker/hand-evaluator.js";
 import { actGuidedHand, createGuidedHand, getGuidedHandView } from "../src/simulation/guided-hand.js";
 
 const fixedDeck = createDeck();
@@ -56,6 +57,11 @@ test("all-in call runs out the board and resolves a showdown", () => {
   assert.equal(view.board.length, 5);
   assert.equal(view.players[1].holeCards.length, 2);
   assert.ok(["learner", "practice-opponent"].includes(view.result.winners[0]));
+  assert.equal(view.result.evaluations.length, 2);
+  for (const { id, evaluation } of view.result.evaluations) {
+    const player = next.state.players.find(({ id: playerId }) => playerId === id);
+    assert.equal(evaluation.category, evaluateBestHand([...player.holeCards, ...next.state.board]).category);
+  }
 });
 
 test("reports a split when the board makes both players share the best hand", () => {
@@ -68,6 +74,7 @@ test("reports a split when the board makes both players share the best hand", ()
   assert.equal(result.winners.length, 2);
   assert.equal(result.payouts.learner, 100);
   assert.equal(result.payouts["practice-opponent"], 100);
+  assert.equal(result.evaluations[0].evaluation.category, result.evaluations[1].evaluation.category);
 });
 
 test("rejects illegal actions and malformed raises without changing the input", () => {
@@ -93,6 +100,8 @@ test("simulation markup provides keyboard buttons, live status labels and narrow
   assert.match(html, /id="simulation-feedback"[^>]*role="status"[^>]*aria-live="polite"/);
   assert.match(html, /id="new-guided-hand"[^>]*type="button"/);
   assert.match(app, /type = "button"/);
+  assert.match(app, /Combinação: \$\{CATEGORY_LABELS\[evaluation\.category\]\}/);
+  assert.match(app, /Sua combinação: \$\{evaluations\.learner\}/);
   assert.match(app, /setAttribute\("aria-label", `\$\{action === "bet"/);
   assert.match(css, /@media \(max-width: 390px\)/);
   assert.match(css, /\.simulation-players\s*\{\s*grid-template-columns: minmax\(0, 1fr\)/);

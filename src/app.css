@@ -100,10 +100,9 @@ main { width: min(1160px, calc(100% - 2rem)); margin: 0 auto; min-height: calc(1
 .learning-layout { display: grid; grid-template-columns: minmax(230px, 300px) minmax(0, 1fr); align-items: start; gap: 1.2rem; }
 .path-panel, .content-panel, .panel { border: 1px solid var(--line); border-radius: 1rem; background: var(--white); box-shadow: 0 8px 30px var(--shadow); }
 .path-panel { position: sticky; top: 1rem; padding: .8rem; }
-.path-list { display: grid; gap: .5rem; margin: 0; padding: 0; list-style: none; counter-reset: path; }
-.path-list li { counter-increment: path; }
+.path-list { display: grid; gap: .5rem; margin: 0; padding: 0; list-style: none; }
 .path-button { display: flex; width: 100%; align-items: center; gap: .75rem; border: 1px solid transparent; border-radius: .75rem; padding: .7rem; color: var(--ink); text-align: left; background: transparent; cursor: pointer; }
-.path-button::before { content: counter(path); display: grid; flex: 0 0 2rem; place-items: center; width: 2rem; height: 2rem; border-radius: 50%; color: var(--green); background: var(--mint); font-weight: 800; }
+.path-module-code { display: grid; flex: 0 0 3.1rem; place-items: center; width: 3.1rem; min-height: 2rem; border-radius: .6rem; color: var(--green); background: var(--mint); font-size: .8rem; font-weight: 800; }
 .path-button[aria-pressed="true"] { border-color: var(--border-strong); background: var(--surface-selected); }
 .path-button strong, .path-button small { display: block; }
 .path-button small { color: var(--muted); font-size: .76rem; }
@@ -201,6 +200,7 @@ legend, .config-row label { margin-bottom: .45rem; font-weight: 750; }
 .simulation-player.is-learner { border-color: var(--border-strong); background: var(--surface-selected); }
 .simulation-player h2, .simulation-history h2 { margin: 0 0 .35rem; font-size: 1rem; }
 .simulation-player p { margin: .25rem 0 .55rem; color: var(--muted); font-size: .9rem; }
+.simulation-player .simulation-hand-category { color: var(--heading); font-weight: 800; }
 .simulation-table { display: grid; justify-items: center; gap: .5rem; border: 1px solid var(--border-strong); border-radius: 1rem; padding: 1rem; background: var(--mint); }
 .simulation-pot { margin: 0; font-weight: 800; }
 .simulation-cards { display: flex; flex-wrap: wrap; justify-content: center; gap: .35rem; min-height: 2.75rem; }
@@ -224,7 +224,7 @@ legend, .config-row label { margin-bottom: .45rem; font-weight: 750; }
   .path-panel { position: static; }
   .path-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .path-button { height: 100%; align-items: flex-start; padding: .55rem; font-size: .88rem; }
-  .path-button::before { flex-basis: 1.7rem; width: 1.7rem; height: 1.7rem; }
+  .path-module-code { flex-basis: 2.7rem; width: 2.7rem; font-size: .76rem; }
   .sortable-category-label small { flex-basis: 4.6rem; }
   .exercise-scenario { grid-template-columns: minmax(0, 1fr); }
   .sortable-categories { grid-template-columns: minmax(0, 1fr); }
